@@ -19,9 +19,9 @@ h1{font-size:clamp(22px,5.8vw,26px);font-weight:700;letter-spacing:.03em;margin:
 .lead{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
 .queue{margin:30px auto 24px;width:100%;max-width:320px;padding:23px 20px 20px;border:1px solid #edbecb;border-radius:24px;background:#fff8f9}
 .caption{font-size:12px;font-weight:600;color:var(--muted);margin:0}
-.number{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:7px 0 18px;color:var(--rose);font-variant-numeric:tabular-nums}
-.number strong{font-size:57px;font-weight:650;line-height:1.08;letter-spacing:-.05em}
-.number span{font-size:16px;font-weight:600}
+.number{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;column-gap:0;margin:7px 0 18px;color:var(--rose);font-variant-numeric:tabular-nums}
+.number strong{grid-column:2;justify-self:center;font-size:57px;font-weight:650;line-height:1.08;letter-spacing:0}
+.number span{grid-column:3;justify-self:start;margin-left:6px;white-space:nowrap;font-size:16px;font-weight:600}
 .track{height:5px;border-radius:10px;background:#f3dce3;overflow:hidden}
 .fill{height:100%;width:65%;background:#d65b83;border-radius:10px;position:relative;overflow:hidden}
 .fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent);animation:shine 2.8s ease-in-out infinite;transform:translateX(-100%)}
@@ -41,7 +41,7 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 #waiting{transition:opacity .36s,transform .36s}
 #waiting.leaving{opacity:0;transform:scale(.97)}
 #progress{width:0;transition:width .25s linear}
-#seconds{transition:opacity .15s;min-width:1.45em;text-align:right}
+#seconds{transition:opacity .15s;min-width:0;text-align:center}
 
 .production-loader{position:fixed;inset:0;z-index:15;background:#ffe0e5;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:appear .32s ease both}
 @keyframes appear{from{opacity:0}to{opacity:1}}
