@@ -1,14 +1,126 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f5f2"><title>接客シミュレーター | 試作版</title>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f8f7f3">
+<title>クレーム対応トレーニング</title>
 <style>
-*{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;background:#f6f5f2;color:#24302c}body{margin:0}header{display:flex;justify-content:space-between;align-items:center;padding:18px max(20px,calc((100vw - 1120px)/2));border-bottom:1px solid #dddeda;background:#fff;gap:12px}h1{margin:0;font-size:17px}small{color:#68736e;font-size:12px}.tag{font-size:11px;background:#e9eee8;padding:5px 9px;border-radius:5px;white-space:nowrap}main{max-width:1120px;margin:auto;padding:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.panel{background:white;border:1px solid #dedfda;border-radius:15px;overflow:hidden}.top{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}.stage{height:clamp(250px,40vw,455px);position:relative;background:linear-gradient(#d4c6b5,#b5a18c);overflow:hidden}.stage canvas{width:100%;height:100%;display:block}.fallback{position:absolute;inset:0;width:100%;height:100%}.stage-label{position:absolute;left:12px;top:12px;background:#222d27c9;color:white;padding:6px 10px;border-radius:6px;font-size:12px;pointer-events:none}.stage-foot{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.state{display:flex;align-items:center;gap:8px;font-size:13px}.dot{height:9px;width:9px;border-radius:50%;background:#b78347}.config{padding:0 16px 16px;display:grid;gap:8px}.config label{font-size:12px;color:#67716b}select,button,textarea{font:inherit}select{width:100%;border:1px solid #dadcd7;border-radius:8px;background:#fff;padding:10px;color:#24302c}.control{display:flex;gap:8px;flex-wrap:wrap}.control button{flex:1}button{cursor:pointer;border:1px solid #dedfda;background:#fff;color:#24302c;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:600}button:disabled{opacity:.45;cursor:default}button.primary{background:#29483d;color:white;border-color:#29483d}button.end{color:#9e453b}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #527c69;outline-offset:2px}.chat{display:flex;flex-direction:column;min-height:580px;max-height:720px}.chat .top{border-bottom:1px solid #ecece7}.log{flex:1;min-height:240px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:13px}.msg{max-width:88%;align-self:flex-start}.msg.staff{align-self:flex-end}.label{font-size:11px;color:#758078;margin:0 0 5px}.staff .label{text-align:right}.bubble{font-size:14px;line-height:1.7;background:#f0f0ec;border-radius:4px 13px 13px;padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere}.staff .bubble{background:#e4eee7;border-radius:13px 4px 13px 13px}.composer{padding:12px;border-top:1px solid #ecece7}.inputrow{display:flex;gap:8px;align-items:flex-end}textarea{width:100%;resize:vertical;min-height:54px;max-height:130px;border:1px solid #d8dcd6;border-radius:9px;padding:11px;font-size:16px;line-height:1.4}.inputrow button{min-height:46px;white-space:nowrap}.note{font-size:11px;color:#68736e;line-height:1.6;margin:8px 0 0}.summary{padding:16px;border-top:1px solid #e5e6df;font-size:14px;line-height:1.8;background:#f5f7f4}.summary[hidden]{display:none}.foot{max-width:1120px;margin:auto;padding:0 20px 24px;color:#68736e;font-size:12px;line-height:1.7}.range{width:100%;accent-color:#527c69}.status{font-size:12px;color:#68736e}.warn{color:#805c2f} @media(max-width:760px){main{display:block;padding:12px}.panel{margin-bottom:12px}.stage{height:clamp(235px,66vw,350px)}.chat{min-height:430px;max-height:650px}.log{min-height:180px;max-height:370px}header{padding:13px 14px}.top{padding:12px}.config{padding:0 12px 12px}.foot{padding:0 14px 24px}}
-</style></head><body><header><div><h1>接客シミュレーター</h1><small>クレーム対応トレーニング</small></div><span class="tag">PROTOTYPE 13.4</span></header>
-<main><section class="panel"><div class="top"><strong>お客様</strong><span id="renderStatus" class="status">描画を準備中</span></div><div class="stage" id="stage">
-<svg id="fallback" class="fallback" viewBox="0 0 400 300" role="img" aria-label="簡易人物モデル" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="roomWall" x2="0" y2="1"><stop stop-color="#e8ddcb"/><stop offset="1" stop-color="#c9b69b"/></linearGradient><linearGradient id="roomWood" x2="1" y2="0"><stop stop-color="#b58d62"/><stop offset=".5" stop-color="#c69d71"/><stop offset="1" stop-color="#97714e"/></linearGradient><pattern id="woodGrain" width="7" height="30" patternUnits="userSpaceOnUse"><path d="M2 0V30M5 0V30" stroke="#684b35" stroke-opacity=".10" stroke-width=".6"/></pattern></defs><rect width="400" height="300" fill="url(#roomWall)"/><path d="M0 0H400V25H0Z" fill="#ba956d"/><path d="M0 190H400V300H0Z" fill="#8d7b69"/><path d="M0 190L65 190 112 300H0Z" fill="#b1a18c"/><path d="M0 215H71M0 248H85M30 190L51 300" stroke="#76685a" stroke-opacity=".5"/><rect x="8" y="28" width="56" height="147" fill="#ad9b85"/><path d="M12 32H58V168H12Z" fill="#d8cab6"/><path d="M64 28V195" stroke="#332e2a" stroke-width="5"/><path d="M0 129H65V229H0Z" fill="url(#roomWood)"/><path d="M0 129H65" stroke="#40342b" stroke-width="5"/><rect x="65" y="121" width="263" height="115" fill="url(#roomWood)"/><rect x="65" y="121" width="263" height="115" fill="url(#woodGrain)"/><path d="M65 121H328" stroke="#332e2a" stroke-width="5"/><rect x="78" y="139" width="244" height="79" rx="3" fill="#25292a"/><path d="M77 218H323V237H77Z" fill="#bca990"/><path d="M329 0H400V238H329Z" fill="#d0bda5"/><path d="M328 0V238" stroke="#363330" stroke-width="6"/><path d="M39 0V23M214 0V17" stroke="#39332f" stroke-width="2"/><rect x="33" y="23" width="12" height="27" rx="1" fill="#fff4d6"/><rect x="206" y="17" width="16" height="35" rx="1" fill="#fff4d6"/><g id="fbody" transform="translate(66 106) scale(.67)"><path d="M92 286Q91 218 144 193L175 180H225L256 193Q309 218 308 286" fill="#3b5357"/><rect x="181" y="158" width="38" height="40" rx="12" fill="#c79878"/><g id="fhead"><ellipse cx="148" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="252" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="200" cy="104" rx="52" ry="72" fill="#dcb391"/><path d="M148 96Q130 44 169 28Q215 8 247 45Q259 65 252 96L239 61Q205 68 184 46Q171 75 151 81Z" fill="#393735"/><path id="fbrowL" d="M163 92L185 96" stroke="#443933" stroke-width="5" stroke-linecap="round"/><path id="fbrowR" d="M215 96L237 92" stroke="#443933" stroke-width="5" stroke-linecap="round"/><ellipse id="feyeL" cx="175" cy="107" rx="11" ry="5" fill="#fff"/><ellipse id="feyeR" cx="225" cy="107" rx="11" ry="5" fill="#fff"/><circle id="fpupilL" cx="175" cy="107" r="4" fill="#312b26"/><circle id="fpupilR" cx="225" cy="107" r="4" fill="#312b26"/><path d="M200 110L193 133Q200 139 208 132" stroke="#ac7f66" stroke-width="2.5" fill="none"/><path id="fmouth" d="M181 151Q200 143 219 151" stroke="#91594b" stroke-width="3.5" stroke-linecap="round" fill="none"/></g></g><path d="M35 238H365L430 300H-30Z" fill="#706052"/><path d="M148 245H252L280 294H120Z" fill="#272829" stroke="#4d4b49" stroke-width="1"/><ellipse cx="200" cy="268" rx="39" ry="15" fill="none" stroke="#77797a" stroke-width="1"/><ellipse cx="200" cy="268" rx="30" ry="11" fill="none" stroke="#525456" stroke-width=".7"/><path d="M170 287H230" stroke="#737475" stroke-width=".8"/><circle cx="223" cy="287" r="1.3" fill="#999"/></svg>
-<div class="stage-label" id="action">返答を待っています</div></div><div class="stage-foot"><div class="state"><span class="dot" id="dot"></span><strong id="emotion">不満</strong></div><span id="timer" class="status">00:00</span></div>
-<div class="config"><label for="scenario">シナリオ</label><select id="scenario"></select><div class="control"><button id="reset">最初から</button><button id="end" class="end">勤務終了</button></div><label for="anger">描画テスト：不満の強さ <span id="angerValue">65</span>%</label><input class="range" type="range" min="0" max="100" value="65" id="anger"><div class="control"><button id="nod">うなずく</button><button id="cross">腕を組む／解く</button></div></div></section>
-<section class="panel chat"><div class="top"><strong>会話</strong><span class="status warn">仮応答・AI未接続</span></div><div class="log" id="log" role="log" aria-live="polite"></div><div id="summary" class="summary" hidden></div><form class="composer" id="form"><div class="inputrow"><textarea id="reply" placeholder="お客様への返答を入力…" aria-label="お客様への返答" maxlength="1000" required></textarea><button id="send" type="submit" class="primary">送信</button></div><p class="note">試作版では定型ルールで応答します。入力はこの端末内だけで処理されます。実在のお客様の個人情報は入力しないでください。</p></form></section></main>
-<footer class="foot">描画・操作検証用。正式な研修評価ではありません。AI接続・確定版採点・PDF出力は未実装です。</footer>
+:root {
+  color-scheme: light;
+  --canvas: #e7eeeb;
+  --surface: #fff;
+  --ink: #192923;
+  --muted: #52675d;
+  --line: #d5dfd9;
+  --accent: #176453;
+  --outgoing: #d5eee3;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--canvas); color: var(--ink); }
+button, select, textarea { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #559b89; outline-offset: 2px; }
+button:disabled { cursor: default; opacity: .50; }
+[hidden] { display: none !important; }
+.app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: var(--viewport-height, 100dvh);
+  max-width: 810px;
+  margin: auto;
+  background: #f2f5f2;
+  border-inline: 1px solid var(--line);
+}
+.top {
+  background: #f8f7f3;
+  padding: max(.8rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 2rem) .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.heading { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+h1 { margin: 0; font-size: clamp(1rem, 3.6vw, 1.35rem); letter-spacing: .025em; }
+.timer { font-size: .79rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.toolbar { display: flex; align-items: center; gap: .45rem; margin-top: .7rem; }
+.scenario {
+  min-width: 0; flex: 1; min-height: 42px; border: 1px solid var(--line); border-radius: 9px;
+  padding: .45rem .6rem; background: var(--surface); font-size: 1rem;
+}
+.quiet {
+  flex: none; min-height: 42px; padding: .35rem .55rem; border: 0; background: transparent;
+  color: var(--accent); font-size: .82rem; font-weight: 650; border-radius: 8px; white-space: nowrap;
+}
+.end { color: #8b3e37; }
+.quiet:hover { background: #e8ede8; }
+.conversation {
+  overflow-y: auto; overscroll-behavior: contain; min-height: 0;
+  display: flex; flex-direction: column; gap: 1rem;
+  padding: 1.25rem clamp(1rem, 5vw, 2.5rem) 1rem;
+  scrollbar-color: #a9bbb1 transparent;
+}
+.log { display: flex; flex: 0 0 auto; flex-direction: column; gap: 1rem; }
+.notice, .summary {
+  align-self: center; text-align: center; color: var(--muted); font-size: .76rem;
+  margin: 0; background: #e6ede8; padding: .42rem .75rem; border-radius: 9px;
+}
+.message { display: flex; flex-direction: column; gap: .29rem; align-items: flex-start; }
+.message.staff { align-items: flex-end; }
+.label { color: var(--muted); font-size: .72rem; }
+.bubble {
+  max-width: min(83%, 33rem); width: fit-content; padding: .64rem .82rem;
+  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; font-size: 1rem;
+  border: 1px solid var(--line); border-radius: 5px 16px 16px 16px; background: var(--surface);
+}
+.staff .bubble { background: var(--outgoing); border-color: #bddfce; border-radius: 16px 5px 16px 16px; }
+.pending .bubble { padding: .52rem .84rem; color: var(--muted); font-size: .84rem; }
+.composer {
+  display: flex; align-items: flex-end; gap: .55rem;
+  padding: .68rem clamp(1rem, 4vw, 2rem) max(.68rem, env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line);
+}
+textarea {
+  display: block; min-width: 0; flex: 1; min-height: 44px; max-height: 124px; resize: none; overflow-y: auto;
+  padding: .66rem .72rem; background: #f4f7f4; border: 1px solid var(--line);
+  border-radius: 12px; line-height: 1.45; font-size: 1rem;
+}
+.send {
+  min-width: 62px; min-height: 44px; border: 0; border-radius: 10px;
+  background: var(--accent); color: white; font-weight: 700; font-size: .9rem;
+}
+.send:not(:disabled):hover { background: #114c40; }
+@media (max-width: 520px) {
+  .app { border: 0; }
+  .top, .composer { padding-inline: max(.75rem, env(safe-area-inset-left)); }
+  .quiet { padding-inline: .36rem; font-size: .77rem; }
+  .conversation { padding-inline: .88rem; }
+  .bubble { max-width: 88%; }
+}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="heading">
+      <h1>クレーム対応トレーニング</h1>
+      <time id="timer" class="timer" aria-label="経過時間">00:00</time>
+    </div>
+    <div class="toolbar">
+      <select id="scenario" class="scenario" aria-label="シナリオ"></select>
+      <button id="reset" class="quiet" type="button">最初から</button>
+      <button id="end" class="quiet end" type="button">勤務終了</button>
+    </div>
+  </header>
+  <section class="conversation" id="conversation" aria-label="会話">
+    <p class="notice">練習用の定型応答です。実在のお客様の個人情報は入力しないでください。</p>
+    <div id="log" role="log" aria-label="会話履歴" class="log"></div>
+    <div id="pending" class="message pending" role="status" hidden><span class="bubble">お客様が返答を入力中…</span></div>
+    <p id="summary" class="summary" role="status" hidden></p>
+  </section>
+  <form class="composer" id="form">
+    <textarea id="reply" rows="1" placeholder="お客様への返答を入力…" aria-label="お客様への返答"></textarea>
+    <button class="send" id="send" type="submit" disabled>送信</button>
+  </form>
+</main>
 <script>
 "use strict";
 const cases=[
@@ -21,455 +133,124 @@ const cases=[
 ["下げ物の落下・所持品汚損","今、たれがバッグと靴にかかったんですけど！","このまま帰れません。どう対応してもらえますか？"],
 ["きゅうりへの髪の毛混入","このきゅうりに髪の毛が入っています。","食べる前に気づいてよかったですけど、気になります。"],
 ["アルコールの提供遅延","飲み物を頼んでからずいぶん待っています。まだですか？","ほかの料理は来ているのに、どうなっているんですか？"]];
-const $=id=>document.getElementById(id),log=$("log"),scenario=$("scenario"),reply=$("reply");
-cases.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+"｜"+c[0];scenario.append(o)});scenario.value="5";
-let state={anger:65,turn:0,staff:0,finished:false,pending:false,started:Date.now(),talkUntil:0,nodUntil:0,cross:false,session:0};
-function msg(role,text){const wrap=document.createElement("div");wrap.className="msg "+(role==="Staff"?"staff":"");const l=document.createElement("div");l.className="label";l.textContent=role+" talk "+String(++state.turn).padStart(2,"0");const b=document.createElement("div");b.className="bubble";b.textContent=text;wrap.append(l,b);log.append(wrap);log.scrollTop=log.scrollHeight;if(role==="Customer"){state.talkUntil=performance.now()+Math.min(3600,700+text.length*48);}}
-function setAnger(v){state.anger=Math.max(0,Math.min(100,v));$("anger").value=state.anger;$("angerValue").textContent=state.anger;$("emotion").textContent=state.anger>=78?"強い不満":state.anger>=50?"不満":state.anger>=25?"説明を聞いている":"安心";$("dot").style.background=state.anger>=78?"#b55447":state.anger>=50?"#b78347":"#60866a";}
-function reset(){state.session++;state.turn=0;state.staff=0;state.finished=false;state.pending=false;state.started=Date.now();state.cross=false;state.nodUntil=0;log.replaceChildren();$("summary").hidden=true;reply.disabled=false;$("send").disabled=false;$("end").disabled=false;reply.value="";setAnger(65);msg("Customer",cases[Number(scenario.value)][1]);}
-function finish(){if(state.finished)return;state.finished=true;state.session++;state.pending=false;state.talkUntil=0;reply.disabled=true;$("send").disabled=true;$("end").disabled=true;const s=$("summary");s.hidden=false;s.textContent="勤務終了｜従業員の発言 "+state.staff+" 回。最終状態："+$("emotion").textContent+"。これは描画検証用の仮状態であり、正式な採点ではありません。";}
-function simulate(text){const c=cases[Number(scenario.value)];const apology=/申し訳|すみません|お詫び|失礼/.test(text);const action=/確認|対応|交換|お持ち|お取り|責任者|クリーニング|延長|お届け|作り直|手配|補償/.test(text);const rude=/無理です|知りません|そちらのせい|うるさい|我慢して/.test(text);let delta=rude?22:apology&&action?-23:action?-15:apology?-8:8;setAnger(state.anger+delta);if(state.anger<30){state.nodUntil=performance.now()+1400;return "分かりました。それならお願いします。";}if(rude||state.anger>=78){state.cross=true;return "そういうことではないんです。きちんと対応してもらえませんか？";}if(state.staff===1)return c[2];if(action){state.cross=false;state.nodUntil=performance.now()+1200;return "具体的には、どのように対応していただけますか？";}return "それで、どうしていただけるんですか？";}
-$("form").addEventListener("submit",e=>{e.preventDefault();const text=reply.value.trim();if(!text||state.finished||state.pending)return;if(text==="勤務終了"){finish();return}msg("Staff",text);state.staff++;reply.value="";state.pending=true;$("send").disabled=true;const session=state.session;setTimeout(()=>{if(session!==state.session||state.finished)return;msg("Customer",simulate(text));state.pending=false;$("send").disabled=false;},650);});
-reply.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();$("form").requestSubmit()}});
-$("reset").onclick=reset;scenario.onchange=reset;$("end").onclick=finish;$("anger").oninput=e=>setAnger(Number(e.target.value));$("nod").onclick=()=>{state.nodUntil=performance.now()+1500};$("cross").onclick=()=>{state.cross=!state.cross};
-function displayTick(t){const elapsed=Math.floor((Date.now()-state.started)/1000);if(!state.finished)$("timer").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");$("action").textContent=state.finished?"研修終了":t<state.talkUntil?"お客様が話しています":state.pending?"返答を考えています":t<state.nodUntil?"うなずいています":state.cross?"腕を組んでいます":"返答を待っています";const a=state.anger/100;const blink=(t%4400>4220&&t%4400<4350);for(const id of ["feyeL","feyeR","fpupilL","fpupilR"])$(id).style.visibility=blink?"hidden":"visible";$("fbrowL").setAttribute("d","M163 "+(93-a*7)+"L185 "+(92+a*8));$("fbrowR").setAttribute("d","M215 "+(92+a*8)+"L237 "+(93-a*7));$("fmouth").setAttribute("d","M181 151Q200 "+(162-a*20+(t<state.talkUntil?Math.sin(t/90)*5:0))+" 219 151");$("fhead").setAttribute("transform","rotate("+(t<state.nodUntil?Math.sin(t/130)*4:Math.sin(t/1700)*1.2)+" 200 165)");requestAnimationFrame(displayTick);}
-reset();requestAnimationFrame(displayTick);
-</script>
-<script type="module">
-import {SoftwareRenderer} from "./software-renderer.js?v=13.2";
-import {createCustomerFace,createCustomerClothing} from "./customer-face.js?v=13.2";
-try{
-const T=await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js");
-const host=document.getElementById("stage");
-let renderer;
-try{
-  renderer=new T.WebGLRenderer({antialias:true,alpha:false});
-  renderer.outputColorSpace=T.SRGBColorSpace;
-  renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=T.PCFSoftShadowMap;
-}catch{
-  renderer=new SoftwareRenderer(T);
+const $=id=>document.getElementById(id);
+const log=$("log"),conversation=$("conversation"),scenario=$("scenario"),reply=$("reply");
+const send=$("send"),end=$("end"),pending=$("pending"),summary=$("summary");
+for(const [index,item] of cases.entries()){
+  const option=document.createElement("option");
+  option.value=index;
+  option.textContent=(index+1)+"｜"+item[0];
+  scenario.append(option);
 }
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
-renderer.setClearColor(0xd9cbb9);
-host.prepend(renderer.domElement);
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(33,1,.06,50);
-camera.position.set(1.74,1.245,1.35);
-camera.lookAt(-.025,1.33,-.06);
-scene.add(new T.HemisphereLight(0xfff1df,0x807267,1.8));const light=new T.DirectionalLight(0xffe1bd,2.15);light.position.set(2.1,4.25,4.6);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-5;light.shadow.camera.right=5;light.shadow.camera.top=5;light.shadow.camera.bottom=-5;light.shadow.bias=-.0005;scene.add(light);const fill=new T.DirectionalLight(0xe8efff,.55);fill.position.set(-2.1,2,-2);scene.add(fill);
-const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.85});const skin=mat(0xc99473),hair=mat(0x2f2926),shirt=mat(0x373a44),dark=mat(0x473a32),iris=mat(0x382e27),lip=mat(0x9b6054);
-function ell(p,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,32,20),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;p.add(o);return o;}
-function box(p,x,y,z,w,h,d,m){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
-
-// The reference aisle runs between two rows of light-wood booth dividers.
-function surfaceTexture(width,height,paint){
-  const canvas=document.createElement("canvas");
-  canvas.width=width;
-  canvas.height=height;
-  const context=canvas.getContext("2d");
-  paint(context,width,height);
-  const texture=new T.CanvasTexture(canvas);
-  texture.colorSpace=T.SRGBColorSpace;
-  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  return texture;
+scenario.value="5";
+const state={anger:65,turn:0,staff:0,finished:false,pending:false,started:0,session:0};
+function scrollToLatest(){
+  conversation.scrollTop=conversation.scrollHeight;
 }
-const grain=surfaceTexture(128,128,(context,w,h)=>{
-  context.fillStyle="#ceb69a";
-  context.fillRect(0,0,w,h);
-  for(let x=0;x<w;x++){
-    context.fillStyle=x%4===0?"#67462819":"#f7e4c326";
-    context.fillRect(x,0,1,h);
+function updateComposer(){
+  reply.style.height="auto";
+  reply.style.height=Math.min(124,reply.scrollHeight+2)+"px";
+  send.disabled=state.finished||state.pending||!reply.value.trim();
+}
+function addMessage(role,text){
+  const wrap=document.createElement("div");
+  wrap.className=role==="Staff"?"message staff":"message";
+  const label=document.createElement("div");
+  label.className="label";
+  label.textContent=role+" talk "+String(++state.turn).padStart(2,"0");
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
+  bubble.textContent=text;
+  wrap.append(label,bubble);
+  log.append(wrap);
+  scrollToLatest();
+}
+function setAnger(value){
+  state.anger=Math.max(0,Math.min(100,value));
+}
+function emotion(){
+  if(state.anger>=78)return "強い不満";
+  if(state.anger>=50)return "不満";
+  if(state.anger>=25)return "説明を聞いている";
+  return "安心";
+}
+function updateTimer(){
+  if(state.finished)return;
+  const seconds=Math.floor((Date.now()-state.started)/1000);
+  $("timer").textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
+}
+function setPending(value){
+  state.pending=value;
+  pending.hidden=!value;
+  updateComposer();
+}
+function reset(){
+  state.session++;
+  state.turn=0;
+  state.staff=0;
+  state.finished=false;
+  state.started=Date.now();
+  setAnger(65);
+  log.replaceChildren();
+  summary.hidden=true;
+  reply.value="";
+  reply.disabled=false;
+  end.disabled=false;
+  setPending(false);
+  updateTimer();
+  addMessage("Customer",cases[Number(scenario.value)][1]);
+}
+function finish(){
+  if(state.finished)return;
+  updateTimer();
+  state.finished=true;
+  state.session++;
+  setPending(false);
+  reply.disabled=true;
+  end.disabled=true;
+  summary.hidden=false;
+  summary.textContent="勤務終了 · 従業員の発言 "+state.staff+"回 · お客様の状態 "+emotion()+"（試作）";
+  scrollToLatest();
+}
+function simulate(text){const c=cases[Number(scenario.value)];const apology=/申し訳|すみません|お詫び|失礼/.test(text);const action=/確認|対応|交換|お持ち|お取り|責任者|クリーニング|延長|お届け|作り直|手配|補償/.test(text);const rude=/無理です|知りません|そちらのせい|うるさい|我慢して/.test(text);let delta=rude?22:apology&&action?-23:action?-15:apology?-8:8;setAnger(state.anger+delta);if(state.anger<30)return "分かりました。それならお願いします。";if(rude||state.anger>=78)return "そういうことではないんです。きちんと対応してもらえませんか？";if(state.staff===1)return c[2];if(action)return "具体的には、どのように対応していただけますか？";return "それで、どうしていただけるんですか？";}
+$("form").addEventListener("submit",event=>{
+  event.preventDefault();
+  const text=reply.value.trim();
+  if(!text||state.finished||state.pending)return;
+  if(text==="勤務終了"){finish();return;}
+  addMessage("Staff",text);
+  state.staff++;
+  reply.value="";
+  setPending(true);
+  scrollToLatest();
+  const session=state.session;
+  setTimeout(()=>{
+    if(session!==state.session||state.finished)return;
+    setPending(false);
+    addMessage("Customer",simulate(text));
+  },650);
+});
+reply.addEventListener("input",updateComposer);
+reply.addEventListener("keydown",event=>{
+  if(!event.isComposing&&(event.ctrlKey||event.metaKey)&&event.key==="Enter"){
+    event.preventDefault();
+    $("form").requestSubmit();
   }
 });
-const weave=surfaceTexture(128,128,(context,w,h)=>{
-  context.fillStyle="#293139";
-  context.fillRect(0,0,w,h);
-  for(let y=0;y<h;y+=2){
-    context.fillStyle=y%6===0?"#73818b48":"#0a10154a";
-    context.fillRect(0,y,w,1);
-  }
-});
-const stone=surfaceTexture(128,128,(context,w,h)=>{
-  context.fillStyle="#cecbc4";
-  context.fillRect(0,0,w,h);
-  let seed=37;
-  const next=()=>{
-    seed=(seed*16807)%2147483647;
-    return seed/2147483647;
+$("reset").addEventListener("click",reset);
+scenario.addEventListener("change",reset);
+end.addEventListener("click",finish);
+if(window.visualViewport){
+  const fitViewport=()=>{
+    if(window.visualViewport.scale!==1)return;
+    document.documentElement.style.setProperty("--viewport-height",Math.round(window.visualViewport.height)+"px");
+    if(document.activeElement===reply)scrollToLatest();
   };
-  for(let i=0;i<1250;i++){
-    const shade=next()>.5?255:54;
-    context.fillStyle="rgba("+shade+","+shade+","+shade+","+next()*.17+")";
-    context.fillRect(next()*w,next()*h,1+next()*21,1+next()*7);
-  }
-});
-const woodPanel=new T.MeshStandardMaterial({map:grain,roughness:.86});
-const upholstery=new T.MeshStandardMaterial({map:weave,roughness:.92});
-const trim=mat(0x242627), cushion=mat(0xd3c7b0), cream=mat(0xe1d4be);
-const tabletop=mat(0x6e5846), ceiling=mat(0xbfb5a3);
-const tableY=.91, tableTop=.975, tableX=-.67, tableZ=1.43, tableWidth=3.65, tableDepth=1.72, ihWidth=1.18, ihDepth=.98;
-const tileMats=[0x827562,0xbdb2a1,0x9e9382,0x9c8066,0x70716b,0xb2a18c].map(color=>
-  new T.MeshStandardMaterial({color,map:stone,roughness:.95})
-);
-box(scene,1.5,-.075,-2.4,9.8,.12,17.5,tileMats[0]);
-const tilePositions=tileMats.map(()=>[]);
-for(let x=-4;x<=8;x++){
-  for(let z=-14;z<=8;z++){
-    const index=((x*13+z*7+x*z)%tileMats.length+tileMats.length)%tileMats.length;
-    tilePositions[index].push([x*.75,z*.75]);
-  }
+  window.visualViewport.addEventListener("resize",fitViewport);
+  fitViewport();
 }
-const tileGeometry=new T.BoxGeometry(.746,.02,.746);
-tilePositions.forEach((positions,index)=>{
-  const tiles=new T.InstancedMesh(tileGeometry,tileMats[index],positions.length);
-  const transform=new T.Matrix4();
-  positions.forEach(([x,z],i)=>tiles.setMatrixAt(i,transform.makeTranslation(x,.001,z)));
-  tiles.instanceMatrix.needsUpdate=true;
-  tiles.receiveShadow=true;
-  scene.add(tiles);
-});
-box(scene,1.5,4.49,-2.4,9.8,.10,17.5,ceiling);
-box(scene,1.5,2.22,-10.96,9.8,4.45,.16,cream);
-box(scene,-2.58,2.22,-2.4,.19,4.45,17,cream);
-box(scene,6.35,2.22,-2.4,.15,4.45,17,cream);
-
-function boothBench(backZ,facing){
-  box(scene,tableX,.83,backZ,tableWidth,1.65,.15,woodPanel);
-  box(scene,tableX,1.647,backZ,tableWidth+.04,.055,.18,trim);
-  box(scene,1.13,.829,backZ,.10,1.65,.20,woodPanel);
-  box(scene,tableX,1.06,backZ+facing*.115,tableWidth-.17,.62,.12,upholstery);
-  box(scene,tableX,.28,backZ+facing*.51,tableWidth-.16,.54,.91,trim);
-  box(scene,tableX,.592,backZ+facing*.53,tableWidth-.16,.12,.96,cushion);
-}
-boothBench(3.46,-1);
-for(const z of [-.89,-4.97,-9.07]){
-  boothBench(z,1);
-  boothBench(z-.19,-1);
-  box(scene,-.85,3.03,z-.095,.11,2.82,.11,trim);
-}
-for(const z of [-3.06,-7.16]){
-  box(scene,tableX,tableY,z,tableWidth,.13,tableDepth,tabletop);
-  box(scene,tableX,.44,z,2.8,.8,.20,trim);
-  box(scene,tableX,tableTop+.002,z,1.05,.004,.85,trim);
-}
-for(const z of [2.4,-1.4,-5.25,-9.1]){
-  box(scene,4.52,.81,z,.14,1.62,3.55,woodPanel);
-  box(scene,4.52,1.624,z,.20,.058,3.59,trim);
-  box(scene,5.41,.81,z-1.77,1.80,1.62,.14,woodPanel);
-  box(scene,5.41,1.624,z-1.77,1.87,.058,.20,trim);
-}
-box(scene,4.65,2.27,-3.22,.27,4.42,.27,woodPanel);
-const frosted=mat(0xbac6c6);
-for(const z of [1.42,-2.67,-6.76]){
-  box(scene,-2.47,.74,z,.08,1.45,3.8,woodPanel);
-  box(scene,-2.42,1.56,z,.08,.67,3.8,trim);
-  for(const offset of [-1.25,0,1.25])box(scene,-2.369,1.56,z+offset,.023,.56,1.14,frosted);
-}
-
-// Pleated ochre fabric above the opaque panels, with a slatted divider at the back.
-const curtain=new T.MeshStandardMaterial({color:0xaf8745,roughness:1,side:T.DoubleSide});
-for(const z of [1.35,-1.40,-4.15,-6.90]){
-  const geometry=new T.PlaneGeometry(2.66,.86,32,1);
-  const vertices=geometry.attributes.position;
-  for(let i=0;i<vertices.count;i++){
-    const x=vertices.getX(i), y=vertices.getY(i);
-    vertices.setZ(i,Math.cos(x*30)*.065);
-    if(y<0)vertices.setY(i,y+Math.max(0,1-Math.abs(x)*4)*.17);
-  }
-  geometry.computeVertexNormals();
-  const panel=new T.Mesh(geometry,curtain);
-  panel.rotation.y=Math.PI/2;
-  panel.position.set(-2.36,2.41,z);
-  scene.add(panel);
-}
-box(scene,-2.37,2.883,-2.78,.075,.065,11.1,trim);
-for(const y of [1.09,2.31])box(scene,-.52,y,-10.65,3.88,.08,.13,woodPanel);
-for(let x=-2.4;x<=1.42;x+=.145)box(scene,x,1.70,-10.65,.063,1.19,.10,woodPanel);
-
-const lampShade=new T.MeshStandardMaterial({color:0xfff0cc,emissive:0xffd699,emissiveIntensity:.83,roughness:.78});
-const ceilingTrim=mat(0xe2ded0), vent=mat(0xa4a8a5), ventSlots=mat(0x737a79);
-for(const z of [1.42,-2.73,-6.84,-9.55]){
-  const x=-.94;
-  box(scene,x,3.99,z,.025,.95,.025,trim);
-  const shade=box(scene,x,3.30,z,.30,.70,.30,lampShade);
-  shade.castShadow=false;
-  const lamp=new T.PointLight(0xffe0ad,5.4,5.5,2);
-  lamp.position.set(x,3.08,z);
-  scene.add(lamp);
-}
-for(const z of [2.41,-2.35,-6.95]){
-  box(scene,2.87,4.42,z,1.24,.065,.95,ceilingTrim);
-  box(scene,2.87,4.373,z,1.02,.032,.73,vent);
-  for(let i=-3;i<=3;i++)box(scene,2.87,4.352,z+i*.078,.85,.012,.018,ventSlots);
-  box(scene,.45,4.42,z+.87,.39,.04,.40,ceilingTrim);
-}
-const downlight=new T.CylinderGeometry(.065,.065,.018,20);
-for(const z of [3.21,1.02,-1.17,-3.36,-5.55,-7.74,-9.93]){
-  for(const x of [-1.8,.52,3.8,5.4]){
-    const fixture=new T.Mesh(downlight,lampShade);
-    fixture.position.set(x,4.43,z);
-    scene.add(fixture);
-  }
-}
-
-// A seated adult, measured from the booth cushion to the top of the divider.
-const person=new T.Group();
-const seatedOffset=-.10, headHeight=1.453;
-person.position.set(0,0,seatedOffset);
-person.userData.dynamic=true;
-person.rotation.y=.19;
-scene.add(person);
-const trousers=mat(0x333739), shoes=mat(0x292b2d), sleeveShade=mat(0x2b2e37);
-const shirtTrim=mat(0x566a6b), innerEar=mat(0xb77f64), hairLight=mat(0x463a33);
-const eyeWhite=mat(0xd9cfc1), nostrilMat=mat(0x754d43), mouthLine=mat(0x713f38);
-function segment(parent,from,to,bottomRadius,topRadius,material){
-  const start=new T.Vector3(...from), end=new T.Vector3(...to);
-  const axis=end.clone().sub(start);
-  const mesh=new T.Mesh(new T.CylinderGeometry(topRadius,bottomRadius,axis.length(),16),material);
-  mesh.position.copy(start.addScaledVector(axis,.5));
-  mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),axis.normalize());
-  mesh.castShadow=true;
-  parent.add(mesh);
-  return mesh;
-}
-for(const side of [-1,1]){
-  const x=side*.143;
-  segment(person,[x,.704,.048],[x,.596,.50],.109,.094,trousers);
-  ell(person,x,.591,.51,.095,.10,.107,trousers);
-  segment(person,[x,.57,.52],[x,.135,.58],.088,.060,trousers);
-  ell(person,x,.086,.625,.076,.069,.14,shoes);
-}
-const basicTorso=new T.Group();
-person.add(basicTorso);
-ell(basicTorso,0,.807,.017,.233,.185,.144,shirt);
-ell(basicTorso,0,1.055,.01,.249,.237,.148,shirt);
-ell(basicTorso,0,1.164,.001,.274,.094,.13,shirt);
-segment(person,[0,1.188,.025],[0,1.342,.032],.090,.073,mat(0xbb8968));
-ell(basicTorso,0,1.211,.035,.104,.029,.084,shirtTrim);
-function contour(parent,points,radius,material){
-  const path=new T.CatmullRomCurve3(points.map(point=>new T.Vector3(...point)));
-  const detail=new T.Mesh(new T.TubeGeometry(path,16,radius,7,false),material);
-  parent.add(detail);
-  return detail;
-}
-contour(basicTorso,[[-.105,1.202,.095],[0,1.158,.143],[.105,1.202,.095]],.008,shirtTrim);
-const head=new T.Group();
-head.position.set(0,headHeight,.045);
-person.add(head);
-ell(head,0,.014,-.007,.108,.159,.106,skin);
-ell(head,0,-.055,.026,.091,.092,.088,skin);
-ell(head,0,-.106,.053,.058,.042,.056,skin);
-for(const side of [-1,1]){
-  ell(head,side*.104,-.006,-.007,.023,.044,.023,skin);
-  ell(head,side*.109,-.005,.011,.011,.027,.010,innerEar);
-}
-ell(head,0,.061,-.039,.113,.127,.087,hair);
-ell(head,.005,.110,-.014,.111,.085,.104,hair);
-for(const side of [-1,1]){
-  ell(head,side*.096,.060,-.024,.019,.059,.061,hair);
-}
-contour(head,[[-.090,.085,.050],[-.041,.150,.071],[.027,.143,.083],[.093,.084,.055]],.020,hair);
-contour(head,[[-.076,.107,.073],[-.027,.151,.085],[.028,.138,.093]],.004,hairLight);
-contour(head,[[-.063,.123,.070],[-.018,.160,.075],[.045,.135,.084]],.004,hairLight);
-
-const eyes=[],pupils=[],brows=[],lids=[];
-for(const side of [-1,1]){
-  const x=side*.043;
-  eyes.push(ell(head,x,.018,.095,.026,.008,.014,eyeWhite));
-  pupils.push(ell(head,x,.018,.108,.009,.008,.004,iris));
-  const lid=contour(head,[[x-.023,0,0],[x,.005,.002],[x+.023,0,0]],.0028,dark);
-  lid.position.set(0,.021,.105);
-  lids.push(lid);
-  const brow=contour(head,[[-.022,-.001,0],[0,.004,.005],[.022,0,0]],.005,hair);
-  brow.position.set(x,.042,.100);
-  brows.push(brow);
-}
-ell(head,0,-.014,.103,.015,.031,.018,skin);
-ell(head,0,-.034,.122,.021,.011,.015,skin);
-for(const side of [-1,1])ell(head,side*.012,-.041,.126,.004,.0025,.002,nostrilMat);
-const mouth=ell(head,0,-.075,.111,.030,.004,.004,mouthLine);
-const lowerLip=ell(head,0,-.080,.110,.027,.005,.005,lip);
-
-function arm(side){
-  const shoulder=new T.Group();
-  shoulder.position.set(side*.243,1.159,.007);
-  person.add(shoulder);
-  const cap=ell(shoulder,0,-.034,0,.080,.093,.083,shirt);
-  segment(shoulder,[0,-.027,0],[0,-.236,.006],.082,.067,shirt);
-  const forearm=new T.Group();
-  forearm.position.set(0,-.23,.007);
-  shoulder.add(forearm);
-  segment(forearm,[0,0,0],[0,-.188,0],.068,.040,shirt);
-  segment(forearm,[0,-.176,0],[0,-.206,0],.044,.040,sleeveShade);
-  const hand=new T.Group();
-  hand.position.set(0,-.220,.003);
-  forearm.add(hand);
-  ell(hand,0,-.025,0,.037,.044,.020,skin);
-  ell(hand,-side*.026,-.027,.010,.012,.029,.013,skin);
-  for(let i=0;i<4;i++)ell(hand,(i-1.5)*.013,-.054,.006,.007,.016-(i%3)*.002,.010,skin);
-  return {shoulder,forearm,cap};
-}
-const left=arm(-1),right=arm(1);
-left.forearm.rotation.x=right.forearm.rotation.x=-1.18;
-
-const simpleHeadParts=head.children.slice();
-const modeledSkull=ell(head,0,.015,-.051,.116,.158,.098,skin);
-const modeledHair=ell(head,0,.061,-.060,.122,.122,.096,hair);
-const modeledEars=[-1,1].map(side=>ell(head,side*.110,-.016,-.021,.021,.039,.024,skin));
-const realisticHeadParts=[modeledSkull,modeledHair,...modeledEars];
-realisticHeadParts.forEach(part=>{part.visible=false;});
-const atlasURL=new URL("./customer-portraits.webp",document.baseURI).href;
-const customerFace=createCustomerFace(T,head,atlasURL);
-const clothing=createCustomerClothing(T,person,atlasURL);
-clothing.rotation.y=.46;
-const sleeveImage=new Image();
-sleeveImage.onload=()=>{
-  const fabric=surfaceTexture(64,96,context=>context.drawImage(sleeveImage,114,478,64,96,0,0,64,96));
-  shirt.color.set(0xf0ebea);
-  shirt.map=fabric;
-  shirt.needsUpdate=true;
-};
-sleeveImage.src=atlasURL;
-let realisticHeadReady=false;
-
-// Recessed induction hob: four tabletop sections surround a flush black glass insert.
-const glass=new T.MeshStandardMaterial({color:0x202124,roughness:.30,metalness:.14});
-const ringMat=new T.MeshStandardMaterial({color:0x77797b,roughness:.65,side:T.DoubleSide});
-const controlMat=new T.MeshStandardMaterial({color:0x66696a,roughness:.6,side:T.DoubleSide});
-const sideWidth=(tableWidth-ihWidth)/2, endDepth=(tableDepth-ihDepth)/2;
-for(const sign of [-1,1]){
-  box(scene,tableX+sign*(ihWidth/2+sideWidth/2),tableY,tableZ,sideWidth,.13,tableDepth,tabletop);
-  box(scene,tableX,tableY,tableZ+sign*(ihDepth/2+endDepth/2),ihWidth,.13,endDepth,tabletop);
-}
-box(scene,tableX,tableY,tableZ,ihWidth,.13,ihDepth,glass);
-function flatMark(geometry,material,x,z){const o=new T.Mesh(geometry,material);o.rotation.x=-Math.PI/2;o.position.set(tableX+x,tableTop+.0015,z);scene.add(o);return o;}
-flatMark(new T.RingGeometry(.345,.350,80),ringMat,0,tableZ-.045);
-flatMark(new T.RingGeometry(.265,.268,80),controlMat,0,tableZ-.045);
-flatMark(new T.PlaneGeometry(.54,.006),controlMat,0,tableZ+.36);
-for(const x of [-.17,0,.17])flatMark(new T.RingGeometry(.018,.022,24),controlMat,x,tableZ+.405);
-
-
-// The wooden organizer and its two stacks of bowls sit on the tabletop.
-const organizer=new T.Group();
-organizer.position.set(-2.15,tableTop,1.16);
-organizer.rotation.y=Math.PI/2; // Face the aisle from the wall end of the booth.
-scene.add(organizer);
-const cabinetWood=mat(0xb7864e), drawerWood=mat(0xa4723d), ceramic=mat(0xded8cd);
-for(const side of [-1,1])box(organizer,side*.365,.255,0,.075,.51,.53,cabinetWood);
-box(organizer,0,.255,-.24,.66,.51,.05,cabinetWood);
-box(organizer,0,.534,0,.81,.055,.55,cabinetWood);
-box(organizer,0,.435,.237,.645,.125,.056,drawerWood);
-const pull=new T.Shape();
-pull.moveTo(-.055,0);
-pull.quadraticCurveTo(-.044,-.064,0,-.064);
-pull.quadraticCurveTo(.044,-.064,.055,0);
-pull.closePath();
-const drawerPull=new T.Mesh(new T.ShapeGeometry(pull),mat(0x5d3c24));
-drawerPull.position.set(0,.485,.266);
-organizer.add(drawerPull);
-
-const bowlProfile=[
-  [.035,0],[.067,0],[.095,.018],[.126,.048],[.142,.081],[.143,.094],
-  [.132,.094],[.126,.076],[.106,.045],[.071,.025],[.035,.023],[0,.023],[0,0],[.035,0]
-].map(([radius,height])=>new T.Vector2(radius,height));
-const bowlGeometry=new T.LatheGeometry(bowlProfile,32);
-for(const [x,count] of [[-.16,5],[.16,4]]){
-  for(let i=0;i<count;i++){
-    const bowl=new T.Mesh(bowlGeometry,ceramic);
-    bowl.position.set(x,.004+i*.046,.075);
-    bowl.castShadow=true;
-    bowl.receiveShadow=true;
-    organizer.add(bowl);
-  }
-}
-
-// Landscape ordering tablet, tilted back on a stand above the drawer.
-const orderingStation=new T.Group();
-organizer.add(orderingStation);
-box(orderingStation,0,.578,.016,.48,.034,.23,trim);
-box(orderingStation,0,.628,-.037,.32,.076,.104,trim);
-const terminal=new T.Group();
-terminal.position.set(0,.823,-.055);
-terminal.rotation.x=-.21;
-orderingStation.add(terminal);
-box(terminal,0,0,0,.66,.405,.065,trim);
-const menuCanvas=document.createElement("canvas");
-menuCanvas.width=360;
-menuCanvas.height=208;
-const menu=menuCanvas.getContext("2d");
-menu.fillStyle="#fff4df";
-menu.fillRect(0,0,360,208);
-menu.fillStyle="#643822";
-menu.fillRect(0,0,360,45);
-menu.fillStyle="#ffffff";
-menu.font="bold 24px sans-serif";
-menu.fillText("ご注文メニュー",18,31);
-const menuItems=[["しゃぶしゃぶ","#a34b39"],["お寿司","#bc7135"],["一品料理","#677747"]];
-menu.font="bold 15px sans-serif";
-menuItems.forEach(([name,color],i)=>{
-  const x=12+i*116;
-  menu.fillStyle=color;
-  menu.fillRect(x,63,104,96);
-  menu.fillStyle="#493326";
-  menu.fillText(name,x+8,184);
-});
-const menuTexture=new T.CanvasTexture(menuCanvas);
-menuTexture.colorSpace=T.SRGBColorSpace;
-const display=new T.Mesh(new T.PlaneGeometry(.59,.341),new T.MeshBasicMaterial({map:menuTexture}));
-display.position.z=.0335;
-terminal.add(display);
-
-box(scene,tableX,.44,tableZ,2.8,.80,.20,trim);
-function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=Math.max(31,Math.min(42,37/(w/h)));camera.updateProjectionMatrix();}
-new ResizeObserver(resize).observe(host);resize();document.getElementById("fallback").style.display="none";document.getElementById("renderStatus").textContent=renderer.isSoftwareRenderer?"3D描画（互換モード）":"3D描画";
-let sm=state.anger/100;
-function animate(t){
-  requestAnimationFrame(animate);
-  sm+=(state.anger/100-sm)*.06;
-  const talk=t<state.talkUntil;
-  const nod=t<state.nodUntil;
-  const blinkClock=(t+165*Math.sin(t/4300))%3570;
-  const blinkAmount=Math.max(0,1-Math.abs(blinkClock-2470)/83);
-  const blink=blinkAmount>.30;
-  const gaze=.55*Math.sin(t/1260)+.30*Math.sin(t/331);
-  person.position.y=Math.sin(t/1300)*.004;
-  person.rotation.y=.19+Math.sin(t/2700)*.025;
-  head.rotation.y=.68+gaze*.13;
-  head.rotation.x=(nod?Math.sin(t/145)*.105:Math.sin(t/2500)*.016)+sm*.024;
-  head.rotation.z=Math.sin(t/2900)*.022;
-  for(let i=0;i<eyes.length;i++){
-    eyes[i].scale.y=blink?.0008:.008-sm*.002;
-    pupils[i].visible=!blink;
-    pupils[i].position.x=(i===0?-.043:.043)+Math.sin(t/2300)*.002;
-    lids[i].position.y=blink?.018:.021-sm*.001;
-    brows[i].rotation.z=(i===0?-1:1)*sm*.29;
-  }
-  const speech=talk?Math.abs(Math.sin(t/90)):0;
-  mouth.scale.y=.003+speech*.012;
-  mouth.scale.x=.030-sm*.004;
-  lowerLip.position.y=-.080-speech*.008;
-  const cross=state.cross?1:0;
-  left.shoulder.rotation.z+=(.07+cross*.44-left.shoulder.rotation.z)*.09;
-  right.shoulder.rotation.z+=(-.07-cross*.44-right.shoulder.rotation.z)*.09;
-  left.forearm.rotation.x+=(-1.18-cross*.31-left.forearm.rotation.x)*.09;
-  right.forearm.rotation.x+=(-1.18-cross*.38-right.forearm.rotation.x)*.09;
-  left.forearm.rotation.z+=(cross*.72-left.forearm.rotation.z)*.09;
-  right.forearm.rotation.z+=(-cross*.72-right.forearm.rotation.z)*.09;
-  const speaking=talk?.18+speech*.66+Math.sin(t/137)*.12:0;
-  basicTorso.visible=!clothing.visible;
-  left.cap.visible=right.cap.visible=!clothing.visible;
-  const concentration=.5+.5*Math.sin(t/920);
-  const faceReady=customerFace.update(t,{
-    anger:Math.min(1,Math.max(0,sm-.2)*1.28+concentration*.10),
-    speech:speaking,blink:blinkAmount,gaze
-  });
-  if(faceReady&&!realisticHeadReady){
-    realisticHeadReady=true;
-    simpleHeadParts.forEach(part=>{part.visible=false;});
-    realisticHeadParts.forEach(part=>{part.visible=true;});
-  }
-  renderer.render(scene,camera,t);
-}
-requestAnimationFrame(animate);
-}catch(e){document.getElementById("renderStatus").textContent="2D代替描画";console.warn("3D unavailable",e);}
-</script></body></html>
+reset();
+setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
