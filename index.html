@@ -11,30 +11,26 @@
 body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));}
 header{display:flex;justify-content:flex-end;align-items:center}
 .demo{font-size:10px;letter-spacing:.10em;color:var(--muted)}
-main{width:100%;max-width:360px;margin:auto;text-align:center;padding:28px 0}
-.logo{display:block;width:126px;height:auto;margin:0 auto 32px;color:var(--rose);overflow:visible}
+main{width:100%;max-width:360px;margin:auto;text-align:center;padding:24px 0}
+.logo{display:block;width:126px;height:auto;margin:0 auto 28px;color:var(--rose);overflow:visible}
 .ink{fill:none;stroke:currentColor;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
 .viewer .ink{stroke-width:7.3}
-h1{font-size:clamp(22px,5.8vw,26px);font-weight:700;letter-spacing:.03em;margin:0 0 12px}
-.lead{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
-.queue{margin:30px auto 24px;width:100%;max-width:320px;padding:23px 20px 20px;border:1px solid #edbecb;border-radius:24px;background:#fff8f9}
+h1{font-size:clamp(19px,5.5vw,24px);font-weight:700;line-height:1.45;letter-spacing:.015em;margin:0 0 12px;overflow-wrap:anywhere}
+.lead{font-size:13px;line-height:1.85;color:var(--muted);margin:0;letter-spacing:.015em}
+.queue{margin:28px auto 20px;width:100%;max-width:320px;padding:23px 24px 25px;border:1px solid #edbecb;border-radius:24px;background:#fff8f9}
 .caption{font-size:12px;font-weight:600;color:var(--muted);margin:0}
-.number{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;column-gap:0;margin:7px 0 18px;color:var(--rose);font-variant-numeric:tabular-nums}
+.number{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;column-gap:0;margin:10px 0 19px;color:var(--rose);font-variant-numeric:tabular-nums}
 .number strong{grid-column:2;justify-self:center;font-size:57px;font-weight:650;line-height:1.08;letter-spacing:0}
 .number span{grid-column:3;justify-self:start;margin-left:6px;white-space:nowrap;font-size:16px;font-weight:600}
 .track{height:5px;border-radius:10px;background:#f3dce3;overflow:hidden}
 .fill{height:100%;width:65%;background:#d65b83;border-radius:10px;position:relative;overflow:hidden}
 .fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent);animation:shine 2.8s ease-in-out infinite;transform:translateX(-100%)}
 @keyframes shine{0%,20%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
-.estimate{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;font-size:12px;color:var(--muted)}
-.estimate strong{font-size:14px;color:var(--ink);font-weight:650}
-.status{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600;color:#92516a;margin:0 0 9px}
-.dot{width:7px;height:7px;border-radius:50%;background:#bd5278;animation:pulse 1.9s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
-.note{margin:0;font-size:11px;line-height:1.85;color:var(--muted)}
+.note{margin:0 auto;max-width:320px;font-size:12px;line-height:1.75;letter-spacing:.01em;color:var(--muted);text-wrap:balance}
 footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 @media(min-width:700px){main{padding:36px 0}.logo{width:144px}}
-@media(max-height:650px) and (min-width:360px){main{padding:12px 0}.logo{width:100px;margin-bottom:18px}.queue{margin:18px auto 16px;padding:17px 20px}.number strong{font-size:45px}}
+@media(max-height:650px){main{padding:12px 0}.logo{width:100px;margin-bottom:20px}.queue{margin:20px auto 16px;padding:19px 20px 21px}.number strong{font-size:45px}}
+@media(max-width:350px){h1{font-size:19px}.lead{font-size:12px}.note{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 
 [hidden]{display:none!important}
@@ -87,16 +83,14 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 <path class="ink" d="M 244,29 C 226,17 197,20 192,34 C 185,54 235,48 242,66 C 250,85 209,94 188,79"/>
 <g class="viewer"><path class="ink" d="M 50,113 L 63,145 L 76,113"/><path class="ink" d="M 89,125 V 145 M 89,114 h .1"/><path class="ink" d="M 102,135 H 119 C 119,122 103,121 102,134 C 100,147 112,150 120,143"/><path class="ink" d="M 132,125 L 139,145 L 147,131 L 155,145 L 163,125"/><path class="ink" d="M 175,135 H 192 C 192,122 176,121 175,134 C 173,147 185,150 193,143"/><path class="ink" d="M 207,145 V 125 M 207,135 C 210,128 215,125 223,125"/></g>
 </svg>
-<h1 id="headline">接続までお待ちください</h1>
-<p class="lead" id="lead">アクセス集中を防ぐため、<br>接続開始時間を調整しています。</p>
-<section class="queue" aria-label="接続までの時間">
-<p class="caption" id="queue-label">接続まで</p>
+<h1 id="headline">まもなくご利用いただけます</h1>
+<p class="lead" id="lead">サービスの安定稼働のため、<br>配信直後はアクセスを制限しております。</p>
+<section class="queue" aria-label="ご案内までの時間">
+<p class="caption" id="queue-label">ご案内まで</p>
 <div class="number"><strong id="seconds">—</strong><span>秒</span></div>
 <div class="track" aria-hidden="true"><div class="fill" id="progress"></div></div>
-<div class="estimate"><span>接続予定</span><strong id="eta">自動接続</strong></div>
 </section>
-<p class="status"><span class="dot" aria-hidden="true"></span><span id="status">待機中</span></p>
-<p class="note">待機時間が終了すると自動で接続します。<br>ページの再読み込みは必要ありません。</p>
+<p class="note">画面を更新せず、そのままお待ちください。</p>
 </main>
 <footer>デザイン確認用・22:30のアクセスを再現</footer>
 
@@ -122,13 +116,13 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 (()=>{
 "use strict";
 const el=id=>document.getElementById(id);
-const waiting=el("waiting"),splash=el("splash"),report=el("report"),seconds=el("seconds"),progress=el("progress"),status=el("status"),eta=el("eta");
+const waiting=el("waiting"),splash=el("splash"),report=el("report"),seconds=el("seconds"),progress=el("progress");
 let generation=0,waitTimer=0,deadline=0,duration=0,phase="idle";
 function randomWait(){const a=new Uint32Array(1);const limit=Math.floor(4294967296/26)*26;do{crypto.getRandomValues(a)}while(a[0]>=limit);return 5+a[0]%26;}
 function later(fn,ms,g){setTimeout(()=>{if(g===generation)fn()},ms)}
 function launch(g){
  if(g!==generation||phase!=="waiting")return;phase="launch";clearInterval(waitTimer);
- seconds.textContent="0";progress.style.width="100%";el("headline").textContent="接続の準備ができました";status.textContent="自動で接続しています";eta.textContent="接続開始";
+ seconds.textContent="0";progress.style.width="100%";el("headline").textContent="お待たせいたしました";
  later(()=>waiting.classList.add("leaving"),550,g);
  later(()=>{splash.hidden=false;waiting.hidden=true;},900,g);
  later(()=>{report.hidden=false;splash.classList.add("nps-c1-finish");},3000,g);
@@ -139,7 +133,7 @@ function begin(){
  const g=++generation;clearInterval(waitTimer);
  const chosen=randomWait();duration=chosen*1000;deadline=Date.now()+duration;phase="waiting";
  report.hidden=true;splash.hidden=true;splash.classList.remove("nps-c1-finish");waiting.classList.remove("leaving","draw");
- el("headline").textContent="接続までお待ちください";el("lead").innerHTML="アクセス集中を防ぐため、<br>接続開始時間を調整しています。";el("queue-label").textContent="接続まで";status.textContent="待機中";eta.textContent="自動接続";
+ el("headline").textContent="まもなくご利用いただけます";el("lead").innerHTML="サービスの安定稼働のため、<br>配信直後はアクセスを制限しております。";el("queue-label").textContent="ご案内まで";
  seconds.textContent=String(chosen);progress.style.width="0%";waiting.hidden=false;
  tick(g);waitTimer=setInterval(()=>tick(g),100);
 }
