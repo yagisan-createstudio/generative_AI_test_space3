@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f5f2"><title>接客シミュレーター | 試作版</title>
 <style>
 *{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;background:#f6f5f2;color:#24302c}body{margin:0}header{display:flex;justify-content:space-between;align-items:center;padding:18px max(20px,calc((100vw - 1120px)/2));border-bottom:1px solid #dddeda;background:#fff;gap:12px}h1{margin:0;font-size:17px}small{color:#68736e;font-size:12px}.tag{font-size:11px;background:#e9eee8;padding:5px 9px;border-radius:5px;white-space:nowrap}main{max-width:1120px;margin:auto;padding:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.panel{background:white;border:1px solid #dedfda;border-radius:15px;overflow:hidden}.top{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}.stage{height:clamp(250px,40vw,455px);position:relative;background:linear-gradient(#d4c6b5,#b5a18c);overflow:hidden}.stage canvas{width:100%;height:100%;display:block}.fallback{position:absolute;inset:0;width:100%;height:100%}.stage-label{position:absolute;left:12px;top:12px;background:#222d27c9;color:white;padding:6px 10px;border-radius:6px;font-size:12px;pointer-events:none}.stage-foot{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.state{display:flex;align-items:center;gap:8px;font-size:13px}.dot{height:9px;width:9px;border-radius:50%;background:#b78347}.config{padding:0 16px 16px;display:grid;gap:8px}.config label{font-size:12px;color:#67716b}select,button,textarea{font:inherit}select{width:100%;border:1px solid #dadcd7;border-radius:8px;background:#fff;padding:10px;color:#24302c}.control{display:flex;gap:8px;flex-wrap:wrap}.control button{flex:1}button{cursor:pointer;border:1px solid #dedfda;background:#fff;color:#24302c;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:600}button:disabled{opacity:.45;cursor:default}button.primary{background:#29483d;color:white;border-color:#29483d}button.end{color:#9e453b}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #527c69;outline-offset:2px}.chat{display:flex;flex-direction:column;min-height:580px;max-height:720px}.chat .top{border-bottom:1px solid #ecece7}.log{flex:1;min-height:240px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:13px}.msg{max-width:88%;align-self:flex-start}.msg.staff{align-self:flex-end}.label{font-size:11px;color:#758078;margin:0 0 5px}.staff .label{text-align:right}.bubble{font-size:14px;line-height:1.7;background:#f0f0ec;border-radius:4px 13px 13px;padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere}.staff .bubble{background:#e4eee7;border-radius:13px 4px 13px 13px}.composer{padding:12px;border-top:1px solid #ecece7}.inputrow{display:flex;gap:8px;align-items:flex-end}textarea{width:100%;resize:vertical;min-height:54px;max-height:130px;border:1px solid #d8dcd6;border-radius:9px;padding:11px;font-size:16px;line-height:1.4}.inputrow button{min-height:46px;white-space:nowrap}.note{font-size:11px;color:#68736e;line-height:1.6;margin:8px 0 0}.summary{padding:16px;border-top:1px solid #e5e6df;font-size:14px;line-height:1.8;background:#f5f7f4}.summary[hidden]{display:none}.foot{max-width:1120px;margin:auto;padding:0 20px 24px;color:#68736e;font-size:12px;line-height:1.7}.range{width:100%;accent-color:#527c69}.status{font-size:12px;color:#68736e}.warn{color:#805c2f} @media(max-width:760px){main{display:block;padding:12px}.panel{margin-bottom:12px}.stage{height:clamp(235px,66vw,350px)}.chat{min-height:430px;max-height:650px}.log{min-height:180px;max-height:370px}header{padding:13px 14px}.top{padding:12px}.config{padding:0 12px 12px}.foot{padding:0 14px 24px}}
-</style></head><body><header><div><h1>接客シミュレーター</h1><small>クレーム対応トレーニング</small></div><span class="tag">PROTOTYPE 09</span></header>
+</style></head><body><header><div><h1>接客シミュレーター</h1><small>クレーム対応トレーニング</small></div><span class="tag">PROTOTYPE 10</span></header>
 <main><section class="panel"><div class="top"><strong>お客様</strong><span id="renderStatus" class="status">描画を準備中</span></div><div class="stage" id="stage">
 <svg id="fallback" class="fallback" viewBox="0 0 400 300" role="img" aria-label="簡易人物モデル" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="roomWall" x2="0" y2="1"><stop stop-color="#e8ddcb"/><stop offset="1" stop-color="#c9b69b"/></linearGradient><linearGradient id="roomWood" x2="1" y2="0"><stop stop-color="#b58d62"/><stop offset=".5" stop-color="#c69d71"/><stop offset="1" stop-color="#97714e"/></linearGradient><pattern id="woodGrain" width="7" height="30" patternUnits="userSpaceOnUse"><path d="M2 0V30M5 0V30" stroke="#684b35" stroke-opacity=".10" stroke-width=".6"/></pattern><g id="chairBack"><rect x="-18" y="0" width="36" height="43" rx="1" fill="none" stroke="#9e734a" stroke-width="4"/><path d="M-14 2V40M-11 2V40M-8 2V40M-5 2V40M-2 2V40M1 2V40M4 2V40M7 2V40M10 2V40M13 2V40" stroke="#b68b5d" stroke-width="1.4"/><path d="M-17 43V62M17 43V62" stroke="#886240" stroke-width="4"/></g></defs><rect width="400" height="300" fill="url(#roomWall)"/><path d="M0 0H400V25H0Z" fill="#ba956d"/><path d="M0 190H400V300H0Z" fill="#8d7b69"/><path d="M0 190L65 190 112 300H0Z" fill="#b1a18c"/><path d="M0 215H71M0 248H85M30 190L51 300" stroke="#76685a" stroke-opacity=".5"/><rect x="8" y="28" width="56" height="147" fill="#ad9b85"/><path d="M12 32H58V168H12Z" fill="#d8cab6"/><path d="M64 28V195" stroke="#332e2a" stroke-width="5"/><path d="M0 129H65V229H0Z" fill="url(#roomWood)"/><path d="M0 129H65" stroke="#40342b" stroke-width="5"/><rect x="65" y="121" width="263" height="115" fill="url(#roomWood)"/><rect x="65" y="121" width="263" height="115" fill="url(#woodGrain)"/><path d="M65 121H328" stroke="#332e2a" stroke-width="5"/><rect x="78" y="139" width="244" height="79" rx="3" fill="#25292a"/><path d="M77 218H323V237H77Z" fill="#bca990"/><rect x="329" y="17" width="71" height="135" fill="#3b3834"/><rect x="335" y="23" width="65" height="123" fill="#85847e"/><path d="M368 23V146" stroke="#272624" stroke-width="4"/><path d="M331 151H400V238H331Z" fill="url(#roomWood)"/><path d="M341 193H391V233H341Z" fill="#aa8055"/><path d="M350 193H382L376 164H353Z" fill="#343331"/><path d="M354 189H377L372 169H357Z" fill="#b3c5d2"/><path d="M39 0V23M214 0V17" stroke="#39332f" stroke-width="2"/><rect x="33" y="23" width="12" height="27" rx="1" fill="#fff4d6"/><rect x="206" y="17" width="16" height="35" rx="1" fill="#fff4d6"/><g id="fbody"><path d="M92 286Q91 218 144 193L175 180H225L256 193Q309 218 308 286" fill="#3b5357"/><rect x="181" y="158" width="38" height="40" rx="12" fill="#c79878"/><g id="fhead"><ellipse cx="148" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="252" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="200" cy="104" rx="52" ry="72" fill="#dcb391"/><path d="M148 96Q130 44 169 28Q215 8 247 45Q259 65 252 96L239 61Q205 68 184 46Q171 75 151 81Z" fill="#393735"/><path id="fbrowL" d="M163 92L185 96" stroke="#443933" stroke-width="5" stroke-linecap="round"/><path id="fbrowR" d="M215 96L237 92" stroke="#443933" stroke-width="5" stroke-linecap="round"/><ellipse id="feyeL" cx="175" cy="107" rx="11" ry="5" fill="#fff"/><ellipse id="feyeR" cx="225" cy="107" rx="11" ry="5" fill="#fff"/><circle id="fpupilL" cx="175" cy="107" r="3" fill="#312b26"/><circle id="fpupilR" cx="225" cy="107" r="3" fill="#312b26"/><path d="M200 110L193 133Q200 139 208 132" stroke="#ac7f66" stroke-width="2.5" fill="none"/><path id="fmouth" d="M181 151Q200 143 219 151" stroke="#91594b" stroke-width="3.5" stroke-linecap="round" fill="none"/></g></g><path d="M35 238H365L430 300H-30Z" fill="#706052"/><path d="M148 245H252L280 294H120Z" fill="#272829" stroke="#4d4b49" stroke-width="1"/><ellipse cx="200" cy="268" rx="39" ry="15" fill="none" stroke="#77797a" stroke-width="1"/><ellipse cx="200" cy="268" rx="30" ry="11" fill="none" stroke="#525456" stroke-width=".7"/><path d="M170 287H230" stroke="#737475" stroke-width=".8"/><circle cx="223" cy="287" r="1.3" fill="#999"/><g opacity=".96"><use href="#chairBack" transform="translate(53 266)"/><use href="#chairBack" transform="translate(200 288)"/><use href="#chairBack" transform="translate(347 266)"/></g></svg>
 <div class="stage-label" id="action">返答を待っています</div></div><div class="stage-foot"><div class="state"><span class="dot" id="dot"></span><strong id="emotion">不満</strong></div><span id="timer" class="status">00:00</span></div>
@@ -39,26 +39,71 @@ reset();requestAnimationFrame(displayTick);
 try{
 const T=await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js");
 const host=document.getElementById("stage"),renderer=new T.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setClearColor(0xd9cbb9);renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.prepend(renderer.domElement);
-const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.1,50);camera.position.set(-3.85,2.78,5.9);camera.lookAt(.39,1.55,.52);
-scene.add(new T.HemisphereLight(0xfff1df,0x807267,1.8));const light=new T.DirectionalLight(0xffe1bd,2.15);light.position.set(-3,5,5);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-5;light.shadow.camera.right=5;light.shadow.camera.top=5;light.shadow.camera.bottom=-5;light.shadow.bias=-.0005;scene.add(light);const fill=new T.DirectionalLight(0xe8efff,.55);fill.position.set(3,2,-2);scene.add(fill);
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(39,1,.1,50);camera.position.set(3.90,2.98,6.35);camera.lookAt(.10,1.71,-.68);
+scene.add(new T.HemisphereLight(0xfff1df,0x807267,1.8));const light=new T.DirectionalLight(0xffe1bd,2.15);light.position.set(2.1,4.25,4.6);light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-5;light.shadow.camera.right=5;light.shadow.camera.top=5;light.shadow.camera.bottom=-5;light.shadow.bias=-.0005;scene.add(light);const fill=new T.DirectionalLight(0xe8efff,.55);fill.position.set(-2.1,2,-2);scene.add(fill);
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.85});const skin=mat(0xd9ad8b),hair=mat(0x38322e),shirt=mat(0x40565a),dark=mat(0x473a32),white=mat(0xf5eee6),iris=mat(0x382e27),lip=mat(0x965b4e);
 function ell(p,x,y,z,sx,sy,sz,m){const o=new T.Mesh(new T.SphereGeometry(1,32,20),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;p.add(o);return o;}
 function box(p,x,y,z,w,h,d,m){const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;p.add(o);return o}
 
-// Interior booths open onto the aisle along their left side.
-const honey=mat(0xb58a60), trim=mat(0x342c26), cream=mat(0xe3d6c2), upholstery=mat(0x262829), cushion=mat(0xc1ae97);
-const dividerWood=mat(0xc7af90), tabletop=mat(0x706052);
-const tableY=.91, tableTop=.975, tableX=.67, tableZ=1.43, tableWidth=3.65, tableDepth=1.72, ihWidth=1.18, ihDepth=.98;
-const tileMats=[0x8b7b6b,0xb5a38f,0x9e8e7e,0xc4b6a3].map(mat);
-box(scene,-1.6,-.075,-2.4,9.8,.12,17,tileMats[0]);
+// The reference aisle runs between two rows of light-wood booth dividers.
+function surfaceTexture(width,height,paint){
+  const canvas=document.createElement("canvas");
+  canvas.width=width;
+  canvas.height=height;
+  const context=canvas.getContext("2d");
+  paint(context,width,height);
+  const texture=new T.CanvasTexture(canvas);
+  texture.colorSpace=T.SRGBColorSpace;
+  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  return texture;
+}
+const grain=surfaceTexture(128,128,(context,w,h)=>{
+  context.fillStyle="#ceb69a";
+  context.fillRect(0,0,w,h);
+  for(let x=0;x<w;x++){
+    context.fillStyle=x%4===0?"#67462819":"#f7e4c326";
+    context.fillRect(x,0,1,h);
+  }
+});
+const weave=surfaceTexture(128,128,(context,w,h)=>{
+  context.fillStyle="#293139";
+  context.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=2){
+    context.fillStyle=y%6===0?"#73818b48":"#0a10154a";
+    context.fillRect(0,y,w,1);
+  }
+});
+const stone=surfaceTexture(128,128,(context,w,h)=>{
+  context.fillStyle="#cecbc4";
+  context.fillRect(0,0,w,h);
+  let seed=37;
+  const next=()=>{
+    seed=(seed*16807)%2147483647;
+    return seed/2147483647;
+  };
+  for(let i=0;i<1250;i++){
+    const shade=next()>.5?255:54;
+    context.fillStyle="rgba("+shade+","+shade+","+shade+","+next()*.17+")";
+    context.fillRect(next()*w,next()*h,1+next()*21,1+next()*7);
+  }
+});
+const woodPanel=new T.MeshStandardMaterial({map:grain,roughness:.86});
+const upholstery=new T.MeshStandardMaterial({map:weave,roughness:.92});
+const trim=mat(0x242627), cushion=mat(0xd3c7b0), cream=mat(0xe1d4be);
+const tabletop=mat(0x6e5846), ceiling=mat(0xbfb5a3);
+const tableY=.91, tableTop=.975, tableX=-.67, tableZ=1.43, tableWidth=3.65, tableDepth=1.72, ihWidth=1.18, ihDepth=.98;
+const tileMats=[0x827562,0xbdb2a1,0x9e9382,0x9c8066,0x70716b,0xb2a18c].map(color=>
+  new T.MeshStandardMaterial({color,map:stone,roughness:.95})
+);
+box(scene,1.5,-.075,-2.4,9.8,.12,17.5,tileMats[0]);
 const tilePositions=tileMats.map(()=>[]);
-for(let x=-8;x<=3;x++){
-  for(let z=-13;z<=7;z++){
-    const index=((x*13+z*7+x*z)%4+4)%4;
-    tilePositions[index].push([x*.79,z*.79]);
+for(let x=-4;x<=8;x++){
+  for(let z=-14;z<=8;z++){
+    const index=((x*13+z*7+x*z)%tileMats.length+tileMats.length)%tileMats.length;
+    tilePositions[index].push([x*.75,z*.75]);
   }
 }
-const tileGeometry=new T.BoxGeometry(.778,.02,.778);
+const tileGeometry=new T.BoxGeometry(.746,.02,.746);
 tilePositions.forEach((positions,index)=>{
   const tiles=new T.InstancedMesh(tileGeometry,tileMats[index],positions.length);
   const transform=new T.Matrix4();
@@ -67,33 +112,89 @@ tilePositions.forEach((positions,index)=>{
   tiles.receiveShadow=true;
   scene.add(tiles);
 });
-box(scene,-1.6,4.55,-2.4,9.8,.12,17,cream);
-box(scene,-1.6,2.26,-10.42,9.8,4.52,.16,cream);
-box(scene,2.59,2.26,-2.4,.18,4.52,16,cream);
-box(scene,2.493,.52,-2.4,.018,1.04,16,dividerWood);
+box(scene,1.5,4.49,-2.4,9.8,.10,17.5,ceiling);
+box(scene,1.5,2.22,-10.96,9.8,4.45,.16,cream);
+box(scene,-2.58,2.22,-2.4,.19,4.45,17,cream);
+box(scene,6.35,2.22,-2.4,.15,4.45,17,cream);
 
 function boothBench(backZ,facing){
-  box(scene,tableX,.83,backZ,tableWidth,1.65,.15,dividerWood);
+  box(scene,tableX,.83,backZ,tableWidth,1.65,.15,woodPanel);
   box(scene,tableX,1.647,backZ,tableWidth+.04,.055,.18,trim);
-  box(scene,tableX,1.08,backZ+facing*.115,tableWidth-.14,.68,.12,upholstery);
-  box(scene,tableX,.29,backZ+facing*.51,tableWidth-.14,.56,.91,trim);
-  box(scene,tableX,.614,backZ+facing*.53,tableWidth-.1,.13,.96,cushion);
+  box(scene,1.13,.829,backZ,.10,1.65,.20,woodPanel);
+  box(scene,tableX,1.06,backZ+facing*.115,tableWidth-.17,.62,.12,upholstery);
+  box(scene,tableX,.28,backZ+facing*.51,tableWidth-.16,.54,.91,trim);
+  box(scene,tableX,.592,backZ+facing*.53,tableWidth-.16,.12,.96,cushion);
 }
-boothBench(-.89,1);
 boothBench(3.46,-1);
-for(const backZ of [-1.08,-5.16,-9.26]){
-  boothBench(backZ,-1);
-  box(scene,.21,3.02,backZ,.105,2.92,.105,trim);
+for(const z of [-.89,-4.97,-9.07]){
+  boothBench(z,1);
+  boothBench(z-.19,-1);
+  box(scene,-.85,3.03,z-.095,.11,2.82,.11,trim);
 }
-for(const backZ of [-4.97,-9.07])boothBench(backZ,1);
 for(const z of [-3.06,-7.16]){
   box(scene,tableX,tableY,z,tableWidth,.13,tableDepth,tabletop);
   box(scene,tableX,.44,z,2.8,.8,.20,trim);
+  box(scene,tableX,tableTop+.002,z,1.05,.004,.85,trim);
+}
+for(const z of [2.4,-1.4,-5.25,-9.1]){
+  box(scene,4.52,.81,z,.14,1.62,3.55,woodPanel);
+  box(scene,4.52,1.624,z,.20,.058,3.59,trim);
+  box(scene,5.41,.81,z-1.77,1.80,1.62,.14,woodPanel);
+  box(scene,5.41,1.624,z-1.77,1.87,.058,.20,trim);
+}
+box(scene,4.65,2.27,-3.22,.27,4.42,.27,woodPanel);
+const frosted=mat(0xbac6c6);
+for(const z of [1.42,-2.67,-6.76]){
+  box(scene,-2.47,.74,z,.08,1.45,3.8,woodPanel);
+  box(scene,-2.42,1.56,z,.08,.67,3.8,trim);
+  for(const offset of [-1.25,0,1.25])box(scene,-2.369,1.56,z+offset,.023,.56,1.14,frosted);
 }
 
-const pendantMat=new T.MeshStandardMaterial({color:0xfff2d2,emissive:0xffdca0,emissiveIntensity:.8,roughness:.75});
-function pendant(x,z){box(scene,x,4.05,z,.025,1.0,.025,trim);const shade=box(scene,x,3.22,z,.22,.66,.22,pendantMat);shade.castShadow=false;const lamp=new T.PointLight(0xffdfab,4.5,5,2);lamp.position.set(x,3.0,z);scene.add(lamp);}
-pendant(.15,1.43);pendant(.15,-3.06);pendant(.15,-7.16);
+// Pleated ochre fabric above the opaque panels, with a slatted divider at the back.
+const curtain=new T.MeshStandardMaterial({color:0xaf8745,roughness:1,side:T.DoubleSide});
+for(const z of [1.35,-1.40,-4.15,-6.90]){
+  const geometry=new T.PlaneGeometry(2.66,.86,32,1);
+  const vertices=geometry.attributes.position;
+  for(let i=0;i<vertices.count;i++){
+    const x=vertices.getX(i), y=vertices.getY(i);
+    vertices.setZ(i,Math.cos(x*30)*.065);
+    if(y<0)vertices.setY(i,y+Math.max(0,1-Math.abs(x)*4)*.17);
+  }
+  geometry.computeVertexNormals();
+  const panel=new T.Mesh(geometry,curtain);
+  panel.rotation.y=Math.PI/2;
+  panel.position.set(-2.36,2.41,z);
+  scene.add(panel);
+}
+box(scene,-2.37,2.883,-2.78,.075,.065,11.1,trim);
+for(const y of [1.09,2.31])box(scene,-.52,y,-10.65,3.88,.08,.13,woodPanel);
+for(let x=-2.4;x<=1.42;x+=.145)box(scene,x,1.70,-10.65,.063,1.19,.10,woodPanel);
+
+const lampShade=new T.MeshStandardMaterial({color:0xfff0cc,emissive:0xffd699,emissiveIntensity:.83,roughness:.78});
+const ceilingTrim=mat(0xe2ded0), vent=mat(0xa4a8a5), ventSlots=mat(0x737a79);
+for(const z of [1.42,-2.73,-6.84,-9.55]){
+  const x=-.94;
+  box(scene,x,3.99,z,.025,.95,.025,trim);
+  const shade=box(scene,x,3.30,z,.30,.70,.30,lampShade);
+  shade.castShadow=false;
+  const lamp=new T.PointLight(0xffe0ad,5.4,5.5,2);
+  lamp.position.set(x,3.08,z);
+  scene.add(lamp);
+}
+for(const z of [2.41,-2.35,-6.95]){
+  box(scene,2.87,4.42,z,1.24,.065,.95,ceilingTrim);
+  box(scene,2.87,4.373,z,1.02,.032,.73,vent);
+  for(let i=-3;i<=3;i++)box(scene,2.87,4.352,z+i*.078,.85,.012,.018,ventSlots);
+  box(scene,.45,4.42,z+.87,.39,.04,.40,ceilingTrim);
+}
+const downlight=new T.CylinderGeometry(.065,.065,.018,20);
+for(const z of [3.21,1.02,-1.17,-3.36,-5.55,-7.74,-9.93]){
+  for(const x of [-1.8,.52,3.8,5.4]){
+    const fixture=new T.Mesh(downlight,lampShade);
+    fixture.position.set(x,4.43,z);
+    scene.add(fixture);
+  }
+}
 
 const person=new T.Group();person.scale.setScalar(.82);person.position.set(0,.09,-.10);scene.add(person);ell(person,0,1.49,0,.72,.79,.38,shirt);ell(person,0,2.02,.015,.25,.30,.23,skin);const head=new T.Group();head.position.set(0,2.53,.03);person.add(head);ell(head,0,0,0,.47,.61,.40,skin);ell(head,-.46,-.03,.015,.095,.17,.11,skin);ell(head,.46,-.03,.015,.095,.17,.11,skin);ell(head,0,.34,-.085,.485,.32,.41,hair);for(let i=0;i<9;i++){const x=(i-4)*.089;ell(head,x,.31+Math.sin(i*.5)*.065,.19,.12,.22,.19,hair);}
 ell(head,0,-.04,.387,.082,.125,.10,skin);
@@ -120,8 +221,8 @@ for(const x of [-.17,0,.17])flatMark(new T.RingGeometry(.018,.022,24),controlMat
 
 // The wooden organizer and its two stacks of bowls sit on the tabletop.
 const organizer=new T.Group();
-organizer.position.set(2.15,tableTop,1.16);
-organizer.rotation.y=-Math.PI/2; // Face the aisle on the left side of the booth.
+organizer.position.set(-2.15,tableTop,1.16);
+organizer.rotation.y=Math.PI/2; // Face the aisle from the wall end of the booth.
 scene.add(organizer);
 const cabinetWood=mat(0xb7864e), drawerWood=mat(0xa4723d), ceramic=mat(0xded8cd);
 for(const side of [-1,1])box(organizer,side*.365,.255,0,.075,.51,.53,cabinetWood);
@@ -192,7 +293,7 @@ box(scene,tableX,.44,tableZ,2.8,.80,.20,trim);
 function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=Math.max(40,Math.min(57,40*1.32/(w/h)));camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(host);resize();document.getElementById("fallback").style.display="none";document.getElementById("renderStatus").textContent="3D描画";
 let sm=state.anger/100;
-function animate(t){requestAnimationFrame(animate);sm+=(state.anger/100-sm)*.06;const talk=t<state.talkUntil, nod=t<state.nodUntil,blink=t%4400>4200&&t%4400<4360;person.position.y=.09+Math.sin(t/1100)*.012;head.rotation.y=-.24+Math.sin(t/1900)*(.035+sm*.025);head.rotation.x=(nod?Math.sin(t/115)*.14:Math.sin(t/2100)*.02)+sm*.035;head.rotation.z=Math.sin(t/2600)*.025;eyes.forEach((o,i)=>{o.scale.y=blink?.005:.06-sm*.027;pupils[i].visible=!blink;pupils[i].position.x=(i===0?-.188:.188)+Math.sin(t/1900)*.014;});brows[0].rotation.z=-sm*.45;brows[1].rotation.z=sm*.45;mouth.scale.y=talk?.025+Math.abs(Math.sin(t/88))*.052:.016+sm*.01;mouth.scale.x=.13-sm*.018;mouth.rotation.z=Math.sin(t/1600)*.03;const cross=state.cross?1:0;left.a.rotation.z+=(.12+cross*.68-left.a.rotation.z)*.08;right.a.rotation.z+=(-.12-cross*.68-right.a.rotation.z)*.08;left.fore.rotation.x+=(-.5-cross*.55-left.fore.rotation.x)*.08;right.fore.rotation.x+=(-.5-cross*.55-right.fore.rotation.x)*.08;renderer.render(scene,camera);}
+function animate(t){requestAnimationFrame(animate);sm+=(state.anger/100-sm)*.06;const talk=t<state.talkUntil, nod=t<state.nodUntil,blink=t%4400>4200&&t%4400<4360;person.position.y=.09+Math.sin(t/1100)*.012;head.rotation.y=.24+Math.sin(t/1900)*(.035+sm*.025);head.rotation.x=(nod?Math.sin(t/115)*.14:Math.sin(t/2100)*.02)+sm*.035;head.rotation.z=Math.sin(t/2600)*.025;eyes.forEach((o,i)=>{o.scale.y=blink?.005:.06-sm*.027;pupils[i].visible=!blink;pupils[i].position.x=(i===0?-.188:.188)+Math.sin(t/1900)*.014;});brows[0].rotation.z=-sm*.45;brows[1].rotation.z=sm*.45;mouth.scale.y=talk?.025+Math.abs(Math.sin(t/88))*.052:.016+sm*.01;mouth.scale.x=.13-sm*.018;mouth.rotation.z=Math.sin(t/1600)*.03;const cross=state.cross?1:0;left.a.rotation.z+=(.12+cross*.68-left.a.rotation.z)*.08;right.a.rotation.z+=(-.12-cross*.68-right.a.rotation.z)*.08;left.fore.rotation.x+=(-.5-cross*.55-left.fore.rotation.x)*.08;right.fore.rotation.x+=(-.5-cross*.55-right.fore.rotation.x)*.08;renderer.render(scene,camera);}
 requestAnimationFrame(animate);
 }catch(e){document.getElementById("renderStatus").textContent="2D代替描画";console.warn("3D unavailable",e);}
 </script></body></html>
