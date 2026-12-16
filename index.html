@@ -20,7 +20,7 @@ h1{font-size:clamp(19px,5.5vw,24px);font-weight:700;line-height:1.45;letter-spac
 .queue{margin:28px auto 20px;width:100%;max-width:320px;padding:23px 24px 25px;border:1px solid #edbecb;border-radius:24px;background:#fff8f9}
 .caption{font-size:12px;font-weight:600;color:var(--muted);margin:0}
 .number{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;column-gap:0;margin:10px 0 19px;color:var(--rose);font-variant-numeric:tabular-nums}
-.number strong{grid-column:2;justify-self:center;font-size:57px;font-weight:650;line-height:1.08;letter-spacing:0}
+.number strong{grid-column:2;justify-self:center;display:block;width:2ch;font-size:57px;font-weight:650;line-height:1.08;letter-spacing:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;white-space:nowrap}
 .number span{grid-column:3;justify-self:start;margin-left:6px;white-space:nowrap;font-size:16px;font-weight:600}
 .track{height:5px;border-radius:10px;background:#f3dce3;overflow:hidden}
 .fill{height:100%;width:65%;background:#d65b83;border-radius:10px;position:relative;overflow:hidden}
@@ -37,7 +37,8 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 #waiting{transition:opacity .36s,transform .36s}
 #waiting.leaving{opacity:0;transform:scale(.97)}
 #progress{width:0;transition:width .25s linear}
-#seconds{transition:opacity .15s;min-width:0;text-align:center}
+#seconds{min-width:0;text-align:center}
+#seconds[data-digits="1"]{width:1ch}
 
 .production-loader{position:fixed;inset:0;z-index:15;background:#ffe0e5;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:appear .32s ease both}
 @keyframes appear{from{opacity:0}to{opacity:1}}
@@ -87,7 +88,7 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 <p class="lead" id="lead">サービスの安定稼働のため、<br>配信直後はアクセスを制限しております。</p>
 <section class="queue" aria-label="ご案内までの時間">
 <p class="caption" id="queue-label">ご案内まで</p>
-<div class="number"><strong id="seconds">—</strong><span>秒</span></div>
+<div class="number"><strong id="seconds" data-digits="2">—</strong><span>秒</span></div>
 <div class="track" aria-hidden="true"><div class="fill" id="progress"></div></div>
 </section>
 <p class="note">画面を更新せず、そのままお待ちください。</p>
@@ -120,21 +121,22 @@ const waiting=el("waiting"),splash=el("splash"),report=el("report"),seconds=el("
 let generation=0,waitTimer=0,deadline=0,duration=0,phase="idle";
 function randomWait(){const a=new Uint32Array(1);const limit=Math.floor(4294967296/26)*26;do{crypto.getRandomValues(a)}while(a[0]>=limit);return 5+a[0]%26;}
 function later(fn,ms,g){setTimeout(()=>{if(g===generation)fn()},ms)}
+function showSeconds(value){const text=String(value);if(seconds.textContent!==text)seconds.textContent=text;seconds.dataset.digits=text.length===1?"1":"2";}
 function launch(g){
  if(g!==generation||phase!=="waiting")return;phase="launch";clearInterval(waitTimer);
- seconds.textContent="0";progress.style.width="100%";el("headline").textContent="お待たせいたしました";
+ showSeconds(0);progress.style.width="100%";el("headline").textContent="お待たせいたしました";
  later(()=>waiting.classList.add("leaving"),550,g);
  later(()=>{splash.hidden=false;waiting.hidden=true;},900,g);
  later(()=>{report.hidden=false;splash.classList.add("nps-c1-finish");},3000,g);
  later(()=>{splash.hidden=true;phase="done";},3650,g);
 }
-function tick(g){if(g!==generation||phase!=="waiting")return;const left=Math.max(0,deadline-Date.now());seconds.textContent=String(Math.ceil(left/1000));progress.style.width=(100*(1-left/duration))+"%";if(left===0)launch(g);}
+function tick(g){if(g!==generation||phase!=="waiting")return;const left=Math.max(0,deadline-Date.now());showSeconds(Math.ceil(left/1000));progress.style.width=(100*(1-left/duration))+"%";if(left===0)launch(g);}
 function begin(){
  const g=++generation;clearInterval(waitTimer);
  const chosen=randomWait();duration=chosen*1000;deadline=Date.now()+duration;phase="waiting";
  report.hidden=true;splash.hidden=true;splash.classList.remove("nps-c1-finish");waiting.classList.remove("leaving","draw");
  el("headline").textContent="まもなくご利用いただけます";el("lead").innerHTML="サービスの安定稼働のため、<br>配信直後はアクセスを制限しております。";el("queue-label").textContent="ご案内まで";
- seconds.textContent=String(chosen);progress.style.width="0%";waiting.hidden=false;
+ showSeconds(chosen);progress.style.width="0%";waiting.hidden=false;
  tick(g);waitTimer=setInterval(()=>tick(g),100);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick(generation)});
