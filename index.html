@@ -2,255 +2,62 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#f8f7f3">
-<title>クレーム対応トレーニング</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe0e5">
+<title>NPS Viewer | 仮想待合室</title>
 <style>
-:root {
-  color-scheme: light;
-  --canvas: #e7eeeb;
-  --surface: #fff;
-  --ink: #192923;
-  --muted: #52675d;
-  --line: #d5dfd9;
-  --accent: #176453;
-  --outgoing: #d5eee3;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--canvas); color: var(--ink); }
-button, select, textarea { font: inherit; color: inherit; }
-button, select { cursor: pointer; }
-button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #559b89; outline-offset: 2px; }
-button:disabled { cursor: default; opacity: .50; }
-[hidden] { display: none !important; }
-.app {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  height: var(--viewport-height, 100dvh);
-  max-width: 810px;
-  margin: auto;
-  background: #f2f5f2;
-  border-inline: 1px solid var(--line);
-}
-.top {
-  background: #f8f7f3;
-  padding: max(.8rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 2rem) .85rem;
-  border-bottom: 1px solid var(--line);
-}
-.heading { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
-h1 { margin: 0; font-size: clamp(1rem, 3.6vw, 1.35rem); letter-spacing: .025em; }
-.timer { font-size: .79rem; font-variant-numeric: tabular-nums; color: var(--muted); }
-.toolbar { display: flex; align-items: center; gap: .45rem; margin-top: .7rem; }
-.scenario {
-  min-width: 0; flex: 1; min-height: 42px; border: 1px solid var(--line); border-radius: 9px;
-  padding: .45rem .6rem; background: var(--surface); font-size: 1rem;
-}
-.quiet {
-  flex: none; min-height: 42px; padding: .35rem .55rem; border: 0; background: transparent;
-  color: var(--accent); font-size: .82rem; font-weight: 650; border-radius: 8px; white-space: nowrap;
-}
-.end { color: #8b3e37; }
-.quiet:hover { background: #e8ede8; }
-.conversation {
-  overflow-y: auto; overscroll-behavior: contain; min-height: 0;
-  display: flex; flex-direction: column; gap: 1rem;
-  padding: 1.25rem clamp(1rem, 5vw, 2.5rem) 1rem;
-  scrollbar-color: #a9bbb1 transparent;
-}
-.log { display: flex; flex: 0 0 auto; flex-direction: column; gap: 1rem; }
-.notice, .summary {
-  align-self: center; text-align: center; color: var(--muted); font-size: .76rem;
-  margin: 0; background: #e6ede8; padding: .42rem .75rem; border-radius: 9px;
-}
-.message { display: flex; flex-direction: column; gap: .29rem; align-items: flex-start; }
-.message.staff { align-items: flex-end; }
-.label { color: var(--muted); font-size: .72rem; }
-.bubble {
-  max-width: min(83%, 33rem); width: fit-content; padding: .64rem .82rem;
-  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; font-size: 1rem;
-  border: 1px solid var(--line); border-radius: 5px 16px 16px 16px; background: var(--surface);
-}
-.staff .bubble { background: var(--outgoing); border-color: #bddfce; border-radius: 16px 5px 16px 16px; }
-.pending .bubble { padding: .52rem .84rem; color: var(--muted); font-size: .84rem; }
-.composer {
-  display: flex; align-items: flex-end; gap: .55rem;
-  padding: .68rem clamp(1rem, 4vw, 2rem) max(.68rem, env(safe-area-inset-bottom));
-  background: var(--surface); border-top: 1px solid var(--line);
-}
-textarea {
-  display: block; min-width: 0; flex: 1; min-height: 44px; max-height: 124px; resize: none; overflow-y: auto;
-  padding: .66rem .72rem; background: #f4f7f4; border: 1px solid var(--line);
-  border-radius: 12px; line-height: 1.45; font-size: 1rem;
-}
-.send {
-  min-width: 62px; min-height: 44px; border: 0; border-radius: 10px;
-  background: var(--accent); color: white; font-weight: 700; font-size: .9rem;
-}
-.send:not(:disabled):hover { background: #114c40; }
-@media (max-width: 520px) {
-  .app { border: 0; }
-  .top, .composer { padding-inline: max(.75rem, env(safe-area-inset-left)); }
-  .quiet { padding-inline: .36rem; font-size: .77rem; }
-  .conversation { padding-inline: .88rem; }
-  .bubble { max-width: 88%; }
-}
+*{box-sizing:border-box}
+:root{color-scheme:light;--rose:#b80946;--ink:#482c37;--muted:#836670;--bg:#ffe0e5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:calc(20px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));}
+header{display:flex;justify-content:flex-end;align-items:center}
+.demo{font-size:10px;letter-spacing:.10em;color:var(--muted)}
+main{width:100%;max-width:360px;margin:auto;text-align:center;padding:28px 0}
+.logo{display:block;width:126px;height:auto;margin:0 auto 32px;color:var(--rose);overflow:visible}
+.ink{fill:none;stroke:currentColor;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.viewer .ink{stroke-width:7.3}
+h1{font-size:clamp(22px,5.8vw,26px);font-weight:700;letter-spacing:.03em;margin:0 0 12px}
+.lead{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+.queue{margin:30px auto 24px;width:100%;max-width:320px;padding:23px 20px 20px;border:1px solid #edbecb;border-radius:24px;background:#fff8f9}
+.caption{font-size:12px;font-weight:600;color:var(--muted);margin:0}
+.number{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:7px 0 18px;color:var(--rose);font-variant-numeric:tabular-nums}
+.number strong{font-size:57px;font-weight:650;line-height:1.08;letter-spacing:-.05em}
+.number span{font-size:16px;font-weight:600}
+.track{height:5px;border-radius:10px;background:#f3dce3;overflow:hidden}
+.fill{height:100%;width:65%;background:#d65b83;border-radius:10px;position:relative;overflow:hidden}
+.fill:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff8,transparent);animation:shine 2.8s ease-in-out infinite;transform:translateX(-100%)}
+@keyframes shine{0%,20%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.estimate{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px;font-size:12px;color:var(--muted)}
+.estimate strong{font-size:14px;color:var(--ink);font-weight:650}
+.status{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:600;color:#92516a;margin:0 0 9px}
+.dot{width:7px;height:7px;border-radius:50%;background:#bd5278;animation:pulse 1.9s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+.note{margin:0;font-size:11px;line-height:1.85;color:var(--muted)}
+footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
+@media(min-width:700px){main{padding:36px 0}.logo{width:144px}}
+@media(max-height:650px) and (min-width:360px){main{padding:12px 0}.logo{width:100px;margin-bottom:18px}.queue{margin:18px auto 16px;padding:17px 20px}.number strong{font-size:45px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 </head>
 <body>
-<main class="app">
-  <header class="top">
-    <div class="heading">
-      <h1>クレーム対応トレーニング</h1>
-      <time id="timer" class="timer" aria-label="経過時間">00:00</time>
-    </div>
-    <div class="toolbar">
-      <select id="scenario" class="scenario" aria-label="シナリオ"></select>
-      <button id="reset" class="quiet" type="button">最初から</button>
-      <button id="end" class="quiet end" type="button">勤務終了</button>
-    </div>
-  </header>
-  <section class="conversation" id="conversation" aria-label="会話">
-    <p class="notice">練習用の定型応答です。実在のお客様の個人情報は入力しないでください。</p>
-    <div id="log" role="log" aria-label="会話履歴" class="log"></div>
-    <div id="pending" class="message pending" role="status" hidden><span class="bubble">お客様が返答を入力中…</span></div>
-    <p id="summary" class="summary" role="status" hidden></p>
-  </section>
-  <form class="composer" id="form">
-    <textarea id="reply" rows="1" placeholder="お客様への返答を入力…" aria-label="お客様への返答"></textarea>
-    <button class="send" id="send" type="submit" disabled>送信</button>
-  </form>
+<header><span class="demo">DESIGN PREVIEW</span></header>
+<main>
+<svg class="logo" viewBox="0 0 274 167" role="img" aria-label="NPS Viewer">
+<path class="ink" d="M 28,83 V 23 L 80,83 V 23"/>
+<path class="ink" d="M 110,83 V 23 H 135 C 153,23 163,30 163,43 C 163,56 153,63 135,63 H 110"/>
+<path class="ink" d="M 244,29 C 226,17 197,20 192,34 C 185,54 235,48 242,66 C 250,85 209,94 188,79"/>
+<g class="viewer"><path class="ink" d="M 50,113 L 63,145 L 76,113"/><path class="ink" d="M 89,125 V 145 M 89,114 h .1"/><path class="ink" d="M 102,135 H 119 C 119,122 103,121 102,134 C 100,147 112,150 120,143"/><path class="ink" d="M 132,125 L 139,145 L 147,131 L 155,145 L 163,125"/><path class="ink" d="M 175,135 H 192 C 192,122 176,121 175,134 C 173,147 185,150 193,143"/><path class="ink" d="M 207,145 V 125 M 207,135 C 210,128 215,125 223,125"/></g>
+</svg>
+<h1>順番にご案内しています</h1>
+<p class="lead">ただいまアクセスが集中しています。<br>ご案内まで、そのままお待ちください。</p>
+<section class="queue" aria-label="待ち状況のサンプル">
+<p class="caption">前にお待ちの方</p>
+<div class="number"><strong>8</strong><span>人</span></div>
+<div class="track" aria-hidden="true"><div class="fill"></div></div>
+<div class="estimate"><span>待ち時間の目安</span><strong>約 1 分</strong></div>
+</section>
+<p class="status"><span class="dot" aria-hidden="true"></span>順番待ちの状態</p>
+<p class="note">実際の運用では順番が来ると自動で接続します。<br>ページの再読み込みは必要ありません。</p>
 </main>
-<script>
-"use strict";
-const cases=[
-["水をこぼした・衣類汚損","ちょっと、水が服にかかったんですけど。どうしてくれるんですか？","この服、濡れたままでは困るんです。"],
-["茶碗蒸しへの異物混入","この茶碗蒸しに何か入っています。確認してもらえますか？","子どもも食べているので、ちゃんと確認してください。"],
-["寿司の提供遅延","お寿司を注文してからもう20分経っています。まだですか？","食べ放題の時間も減っていますよね。"],
-["出汁が跳ねた・衣類汚損","出汁が服に飛んだんですけど。これ、落ちるんですか？","シミにならないか心配なんです。"],
-["つみれへのビニール片混入","つみれにビニールみたいなものが入っていました。","ほかのものにも入っていないか心配です。"],
-["出汁追加の未提供","さっき出汁をお願いしたんですけど、まだ来ないんですか？","もう何度もお願いしていますよ。"],
-["下げ物の落下・所持品汚損","今、たれがバッグと靴にかかったんですけど！","このまま帰れません。どう対応してもらえますか？"],
-["きゅうりへの髪の毛混入","このきゅうりに髪の毛が入っています。","食べる前に気づいてよかったですけど、気になります。"],
-["アルコールの提供遅延","飲み物を頼んでからずいぶん待っています。まだですか？","ほかの料理は来ているのに、どうなっているんですか？"]];
-const $=id=>document.getElementById(id);
-const log=$("log"),conversation=$("conversation"),scenario=$("scenario"),reply=$("reply");
-const send=$("send"),end=$("end"),pending=$("pending"),summary=$("summary");
-for(const [index,item] of cases.entries()){
-  const option=document.createElement("option");
-  option.value=index;
-  option.textContent=(index+1)+"｜"+item[0];
-  scenario.append(option);
-}
-scenario.value="5";
-const state={anger:65,turn:0,staff:0,finished:false,pending:false,started:0,session:0};
-function scrollToLatest(){
-  conversation.scrollTop=conversation.scrollHeight;
-}
-function updateComposer(){
-  reply.style.height="auto";
-  reply.style.height=Math.min(124,reply.scrollHeight+2)+"px";
-  send.disabled=state.finished||state.pending||!reply.value.trim();
-}
-function addMessage(role,text){
-  const wrap=document.createElement("div");
-  wrap.className=role==="Staff"?"message staff":"message";
-  const label=document.createElement("div");
-  label.className="label";
-  label.textContent=role+" talk "+String(++state.turn).padStart(2,"0");
-  const bubble=document.createElement("div");
-  bubble.className="bubble";
-  bubble.textContent=text;
-  wrap.append(label,bubble);
-  log.append(wrap);
-  scrollToLatest();
-}
-function setAnger(value){
-  state.anger=Math.max(0,Math.min(100,value));
-}
-function emotion(){
-  if(state.anger>=78)return "強い不満";
-  if(state.anger>=50)return "不満";
-  if(state.anger>=25)return "説明を聞いている";
-  return "安心";
-}
-function updateTimer(){
-  if(state.finished)return;
-  const seconds=Math.floor((Date.now()-state.started)/1000);
-  $("timer").textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,"0")).join(":");
-}
-function setPending(value){
-  state.pending=value;
-  pending.hidden=!value;
-  updateComposer();
-}
-function reset(){
-  state.session++;
-  state.turn=0;
-  state.staff=0;
-  state.finished=false;
-  state.started=Date.now();
-  setAnger(65);
-  log.replaceChildren();
-  summary.hidden=true;
-  reply.value="";
-  reply.disabled=false;
-  end.disabled=false;
-  setPending(false);
-  updateTimer();
-  addMessage("Customer",cases[Number(scenario.value)][1]);
-}
-function finish(){
-  if(state.finished)return;
-  updateTimer();
-  state.finished=true;
-  state.session++;
-  setPending(false);
-  reply.disabled=true;
-  end.disabled=true;
-  summary.hidden=false;
-  summary.textContent="勤務終了 · 従業員の発言 "+state.staff+"回 · お客様の状態 "+emotion()+"（試作）";
-  scrollToLatest();
-}
-function simulate(text){const c=cases[Number(scenario.value)];const apology=/申し訳|すみません|お詫び|失礼/.test(text);const action=/確認|対応|交換|お持ち|お取り|責任者|クリーニング|延長|お届け|作り直|手配|補償/.test(text);const rude=/無理です|知りません|そちらのせい|うるさい|我慢して/.test(text);let delta=rude?22:apology&&action?-23:action?-15:apology?-8:8;setAnger(state.anger+delta);if(state.anger<30)return "分かりました。それならお願いします。";if(rude||state.anger>=78)return "そういうことではないんです。きちんと対応してもらえませんか？";if(state.staff===1)return c[2];if(action)return "具体的には、どのように対応していただけますか？";return "それで、どうしていただけるんですか？";}
-$("form").addEventListener("submit",event=>{
-  event.preventDefault();
-  const text=reply.value.trim();
-  if(!text||state.finished||state.pending)return;
-  if(text==="勤務終了"){finish();return;}
-  addMessage("Staff",text);
-  state.staff++;
-  reply.value="";
-  setPending(true);
-  scrollToLatest();
-  const session=state.session;
-  setTimeout(()=>{
-    if(session!==state.session||state.finished)return;
-    setPending(false);
-    addMessage("Customer",simulate(text));
-  },650);
-});
-reply.addEventListener("input",updateComposer);
-reply.addEventListener("keydown",event=>{
-  if(!event.isComposing&&(event.ctrlKey||event.metaKey)&&event.key==="Enter"){
-    event.preventDefault();
-    $("form").requestSubmit();
-  }
-});
-$("reset").addEventListener("click",reset);
-scenario.addEventListener("change",reset);
-end.addEventListener("click",finish);
-if(window.visualViewport){
-  const fitViewport=()=>{
-    if(window.visualViewport.scale!==1)return;
-    document.documentElement.style.setProperty("--viewport-height",Math.round(window.visualViewport.height)+"px");
-    if(document.activeElement===reply)scrollToLatest();
-  };
-  window.visualViewport.addEventListener("resize",fitViewport);
-  fitViewport();
-}
-reset();
-setInterval(updateTimer,1000);
-</script>
+<footer>デザイン確認用・待ち人数と時間はサンプルです</footer>
 </body>
 </html>
