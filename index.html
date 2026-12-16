@@ -2,9 +2,9 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f6f5f2"><title>接客シミュレーター | 試作版</title>
 <style>
 *{box-sizing:border-box}html{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;background:#f6f5f2;color:#24302c}body{margin:0}header{display:flex;justify-content:space-between;align-items:center;padding:18px max(20px,calc((100vw - 1120px)/2));border-bottom:1px solid #dddeda;background:#fff;gap:12px}h1{margin:0;font-size:17px}small{color:#68736e;font-size:12px}.tag{font-size:11px;background:#e9eee8;padding:5px 9px;border-radius:5px;white-space:nowrap}main{max-width:1120px;margin:auto;padding:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.panel{background:white;border:1px solid #dedfda;border-radius:15px;overflow:hidden}.top{padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}.stage{height:clamp(250px,40vw,455px);position:relative;background:linear-gradient(#d4c6b5,#b5a18c);overflow:hidden}.stage canvas{width:100%;height:100%;display:block}.fallback{position:absolute;inset:0;width:100%;height:100%}.stage-label{position:absolute;left:12px;top:12px;background:#222d27c9;color:white;padding:6px 10px;border-radius:6px;font-size:12px;pointer-events:none}.stage-foot{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.state{display:flex;align-items:center;gap:8px;font-size:13px}.dot{height:9px;width:9px;border-radius:50%;background:#b78347}.config{padding:0 16px 16px;display:grid;gap:8px}.config label{font-size:12px;color:#67716b}select,button,textarea{font:inherit}select{width:100%;border:1px solid #dadcd7;border-radius:8px;background:#fff;padding:10px;color:#24302c}.control{display:flex;gap:8px;flex-wrap:wrap}.control button{flex:1}button{cursor:pointer;border:1px solid #dedfda;background:#fff;color:#24302c;border-radius:8px;padding:10px 12px;font-size:13px;font-weight:600}button:disabled{opacity:.45;cursor:default}button.primary{background:#29483d;color:white;border-color:#29483d}button.end{color:#9e453b}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #527c69;outline-offset:2px}.chat{display:flex;flex-direction:column;min-height:580px;max-height:720px}.chat .top{border-bottom:1px solid #ecece7}.log{flex:1;min-height:240px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:13px}.msg{max-width:88%;align-self:flex-start}.msg.staff{align-self:flex-end}.label{font-size:11px;color:#758078;margin:0 0 5px}.staff .label{text-align:right}.bubble{font-size:14px;line-height:1.7;background:#f0f0ec;border-radius:4px 13px 13px;padding:11px 13px;white-space:pre-wrap;overflow-wrap:anywhere}.staff .bubble{background:#e4eee7;border-radius:13px 4px 13px 13px}.composer{padding:12px;border-top:1px solid #ecece7}.inputrow{display:flex;gap:8px;align-items:flex-end}textarea{width:100%;resize:vertical;min-height:54px;max-height:130px;border:1px solid #d8dcd6;border-radius:9px;padding:11px;font-size:16px;line-height:1.4}.inputrow button{min-height:46px;white-space:nowrap}.note{font-size:11px;color:#68736e;line-height:1.6;margin:8px 0 0}.summary{padding:16px;border-top:1px solid #e5e6df;font-size:14px;line-height:1.8;background:#f5f7f4}.summary[hidden]{display:none}.foot{max-width:1120px;margin:auto;padding:0 20px 24px;color:#68736e;font-size:12px;line-height:1.7}.range{width:100%;accent-color:#527c69}.status{font-size:12px;color:#68736e}.warn{color:#805c2f} @media(max-width:760px){main{display:block;padding:12px}.panel{margin-bottom:12px}.stage{height:clamp(235px,66vw,350px)}.chat{min-height:430px;max-height:650px}.log{min-height:180px;max-height:370px}header{padding:13px 14px}.top{padding:12px}.config{padding:0 12px 12px}.foot{padding:0 14px 24px}}
-</style></head><body><header><div><h1>接客シミュレーター</h1><small>クレーム対応トレーニング</small></div><span class="tag">PROTOTYPE 12</span></header>
+</style></head><body><header><div><h1>接客シミュレーター</h1><small>クレーム対応トレーニング</small></div><span class="tag">PROTOTYPE 13</span></header>
 <main><section class="panel"><div class="top"><strong>お客様</strong><span id="renderStatus" class="status">描画を準備中</span></div><div class="stage" id="stage">
-<svg id="fallback" class="fallback" viewBox="0 0 400 300" role="img" aria-label="簡易人物モデル" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="roomWall" x2="0" y2="1"><stop stop-color="#e8ddcb"/><stop offset="1" stop-color="#c9b69b"/></linearGradient><linearGradient id="roomWood" x2="1" y2="0"><stop stop-color="#b58d62"/><stop offset=".5" stop-color="#c69d71"/><stop offset="1" stop-color="#97714e"/></linearGradient><pattern id="woodGrain" width="7" height="30" patternUnits="userSpaceOnUse"><path d="M2 0V30M5 0V30" stroke="#684b35" stroke-opacity=".10" stroke-width=".6"/></pattern></defs><rect width="400" height="300" fill="url(#roomWall)"/><path d="M0 0H400V25H0Z" fill="#ba956d"/><path d="M0 190H400V300H0Z" fill="#8d7b69"/><path d="M0 190L65 190 112 300H0Z" fill="#b1a18c"/><path d="M0 215H71M0 248H85M30 190L51 300" stroke="#76685a" stroke-opacity=".5"/><rect x="8" y="28" width="56" height="147" fill="#ad9b85"/><path d="M12 32H58V168H12Z" fill="#d8cab6"/><path d="M64 28V195" stroke="#332e2a" stroke-width="5"/><path d="M0 129H65V229H0Z" fill="url(#roomWood)"/><path d="M0 129H65" stroke="#40342b" stroke-width="5"/><rect x="65" y="121" width="263" height="115" fill="url(#roomWood)"/><rect x="65" y="121" width="263" height="115" fill="url(#woodGrain)"/><path d="M65 121H328" stroke="#332e2a" stroke-width="5"/><rect x="78" y="139" width="244" height="79" rx="3" fill="#25292a"/><path d="M77 218H323V237H77Z" fill="#bca990"/><path d="M329 0H400V238H329Z" fill="#d0bda5"/><path d="M328 0V238" stroke="#363330" stroke-width="6"/><path d="M39 0V23M214 0V17" stroke="#39332f" stroke-width="2"/><rect x="33" y="23" width="12" height="27" rx="1" fill="#fff4d6"/><rect x="206" y="17" width="16" height="35" rx="1" fill="#fff4d6"/><g id="fbody" transform="translate(66 106) scale(.67)"><path d="M92 286Q91 218 144 193L175 180H225L256 193Q309 218 308 286" fill="#3b5357"/><rect x="181" y="158" width="38" height="40" rx="12" fill="#c79878"/><g id="fhead"><ellipse cx="148" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="252" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="200" cy="104" rx="52" ry="72" fill="#dcb391"/><path d="M148 96Q130 44 169 28Q215 8 247 45Q259 65 252 96L239 61Q205 68 184 46Q171 75 151 81Z" fill="#393735"/><path id="fbrowL" d="M163 92L185 96" stroke="#443933" stroke-width="5" stroke-linecap="round"/><path id="fbrowR" d="M215 96L237 92" stroke="#443933" stroke-width="5" stroke-linecap="round"/><ellipse id="feyeL" cx="175" cy="107" rx="11" ry="5" fill="#fff"/><ellipse id="feyeR" cx="225" cy="107" rx="11" ry="5" fill="#fff"/><circle id="fpupilL" cx="175" cy="107" r="4" fill="#312b26"/><circle id="fpupilR" cx="225" cy="107" r="4" fill="#312b26"/><path d="M200 110L193 133Q200 139 208 132" stroke="#ac7f66" stroke-width="2.5" fill="none"/><path id="fmouth" d="M181 151Q200 143 219 151" stroke="#91594b" stroke-width="3.5" stroke-linecap="round" fill="none"/></g></g><clipPath id="fallbackPortraitFrame"><rect x="102" y="59" width="196" height="196"/></clipPath><image id="fallbackPortrait" x="102" y="59" width="588" height="196" preserveAspectRatio="none" clip-path="url(#fallbackPortraitFrame)"/><path d="M35 238H365L430 300H-30Z" fill="#706052"/><path d="M148 245H252L280 294H120Z" fill="#272829" stroke="#4d4b49" stroke-width="1"/><ellipse cx="200" cy="268" rx="39" ry="15" fill="none" stroke="#77797a" stroke-width="1"/><ellipse cx="200" cy="268" rx="30" ry="11" fill="none" stroke="#525456" stroke-width=".7"/><path d="M170 287H230" stroke="#737475" stroke-width=".8"/><circle cx="223" cy="287" r="1.3" fill="#999"/></svg>
+<svg id="fallback" class="fallback" viewBox="0 0 400 300" role="img" aria-label="簡易人物モデル" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="roomWall" x2="0" y2="1"><stop stop-color="#e8ddcb"/><stop offset="1" stop-color="#c9b69b"/></linearGradient><linearGradient id="roomWood" x2="1" y2="0"><stop stop-color="#b58d62"/><stop offset=".5" stop-color="#c69d71"/><stop offset="1" stop-color="#97714e"/></linearGradient><pattern id="woodGrain" width="7" height="30" patternUnits="userSpaceOnUse"><path d="M2 0V30M5 0V30" stroke="#684b35" stroke-opacity=".10" stroke-width=".6"/></pattern></defs><rect width="400" height="300" fill="url(#roomWall)"/><path d="M0 0H400V25H0Z" fill="#ba956d"/><path d="M0 190H400V300H0Z" fill="#8d7b69"/><path d="M0 190L65 190 112 300H0Z" fill="#b1a18c"/><path d="M0 215H71M0 248H85M30 190L51 300" stroke="#76685a" stroke-opacity=".5"/><rect x="8" y="28" width="56" height="147" fill="#ad9b85"/><path d="M12 32H58V168H12Z" fill="#d8cab6"/><path d="M64 28V195" stroke="#332e2a" stroke-width="5"/><path d="M0 129H65V229H0Z" fill="url(#roomWood)"/><path d="M0 129H65" stroke="#40342b" stroke-width="5"/><rect x="65" y="121" width="263" height="115" fill="url(#roomWood)"/><rect x="65" y="121" width="263" height="115" fill="url(#woodGrain)"/><path d="M65 121H328" stroke="#332e2a" stroke-width="5"/><rect x="78" y="139" width="244" height="79" rx="3" fill="#25292a"/><path d="M77 218H323V237H77Z" fill="#bca990"/><path d="M329 0H400V238H329Z" fill="#d0bda5"/><path d="M328 0V238" stroke="#363330" stroke-width="6"/><path d="M39 0V23M214 0V17" stroke="#39332f" stroke-width="2"/><rect x="33" y="23" width="12" height="27" rx="1" fill="#fff4d6"/><rect x="206" y="17" width="16" height="35" rx="1" fill="#fff4d6"/><g id="fbody" transform="translate(66 106) scale(.67)"><path d="M92 286Q91 218 144 193L175 180H225L256 193Q309 218 308 286" fill="#3b5357"/><rect x="181" y="158" width="38" height="40" rx="12" fill="#c79878"/><g id="fhead"><ellipse cx="148" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="252" cy="112" rx="11" ry="17" fill="#c89a79"/><ellipse cx="200" cy="104" rx="52" ry="72" fill="#dcb391"/><path d="M148 96Q130 44 169 28Q215 8 247 45Q259 65 252 96L239 61Q205 68 184 46Q171 75 151 81Z" fill="#393735"/><path id="fbrowL" d="M163 92L185 96" stroke="#443933" stroke-width="5" stroke-linecap="round"/><path id="fbrowR" d="M215 96L237 92" stroke="#443933" stroke-width="5" stroke-linecap="round"/><ellipse id="feyeL" cx="175" cy="107" rx="11" ry="5" fill="#fff"/><ellipse id="feyeR" cx="225" cy="107" rx="11" ry="5" fill="#fff"/><circle id="fpupilL" cx="175" cy="107" r="4" fill="#312b26"/><circle id="fpupilR" cx="225" cy="107" r="4" fill="#312b26"/><path d="M200 110L193 133Q200 139 208 132" stroke="#ac7f66" stroke-width="2.5" fill="none"/><path id="fmouth" d="M181 151Q200 143 219 151" stroke="#91594b" stroke-width="3.5" stroke-linecap="round" fill="none"/></g></g><path d="M35 238H365L430 300H-30Z" fill="#706052"/><path d="M148 245H252L280 294H120Z" fill="#272829" stroke="#4d4b49" stroke-width="1"/><ellipse cx="200" cy="268" rx="39" ry="15" fill="none" stroke="#77797a" stroke-width="1"/><ellipse cx="200" cy="268" rx="30" ry="11" fill="none" stroke="#525456" stroke-width=".7"/><path d="M170 287H230" stroke="#737475" stroke-width=".8"/><circle cx="223" cy="287" r="1.3" fill="#999"/></svg>
 <div class="stage-label" id="action">返答を待っています</div></div><div class="stage-foot"><div class="state"><span class="dot" id="dot"></span><strong id="emotion">不満</strong></div><span id="timer" class="status">00:00</span></div>
 <div class="config"><label for="scenario">シナリオ</label><select id="scenario"></select><div class="control"><button id="reset">最初から</button><button id="end" class="end">勤務終了</button></div><label for="anger">描画テスト：不満の強さ <span id="angerValue">65</span>%</label><input class="range" type="range" min="0" max="100" value="65" id="anger"><div class="control"><button id="nod">うなずく</button><button id="cross">腕を組む／解く</button></div></div></section>
 <section class="panel chat"><div class="top"><strong>会話</strong><span class="status warn">仮応答・AI未接続</span></div><div class="log" id="log" role="log" aria-live="polite"></div><div id="summary" class="summary" hidden></div><form class="composer" id="form"><div class="inputrow"><textarea id="reply" placeholder="お客様への返答を入力…" aria-label="お客様への返答" maxlength="1000" required></textarea><button id="send" type="submit" class="primary">送信</button></div><p class="note">試作版では定型ルールで応答します。入力はこの端末内だけで処理されます。実在のお客様の個人情報は入力しないでください。</p></form></section></main>
@@ -32,22 +32,27 @@ function simulate(text){const c=cases[Number(scenario.value)];const apology=/申
 $("form").addEventListener("submit",e=>{e.preventDefault();const text=reply.value.trim();if(!text||state.finished||state.pending)return;if(text==="勤務終了"){finish();return}msg("Staff",text);state.staff++;reply.value="";state.pending=true;$("send").disabled=true;const session=state.session;setTimeout(()=>{if(session!==state.session||state.finished)return;msg("Customer",simulate(text));state.pending=false;$("send").disabled=false;},650);});
 reply.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();$("form").requestSubmit()}});
 $("reset").onclick=reset;scenario.onchange=reset;$("end").onclick=finish;$("anger").oninput=e=>setAnger(Number(e.target.value));$("nod").onclick=()=>{state.nodUntil=performance.now()+1500};$("cross").onclick=()=>{state.cross=!state.cross};
-function portraitExpression(anger,talking){return anger>=.76?2:(talking||anger>=.47?1:0);}
-function displayTick(t){const elapsed=Math.floor((Date.now()-state.started)/1000);if(!state.finished)$("timer").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");$("action").textContent=state.finished?"研修終了":t<state.talkUntil?"お客様が話しています":state.pending?"返答を考えています":t<state.nodUntil?"うなずいています":state.cross?"腕を組んでいます":"返答を待っています";const a=state.anger/100;const fallbackPortrait=$("fallbackPortrait");if(fallbackPortraitReady){const frame=portraitExpression(a,t<state.talkUntil);if(frame!==fallbackPortraitFrame){fallbackPortraitFrame=frame;fallbackPortrait.setAttribute("x",String(102-196*frame));}}const blink=(t%4400>4220&&t%4400<4350);for(const id of ["feyeL","feyeR","fpupilL","fpupilR"])$(id).style.visibility=blink?"hidden":"visible";$("fbrowL").setAttribute("d","M163 "+(93-a*7)+"L185 "+(92+a*8));$("fbrowR").setAttribute("d","M215 "+(92+a*8)+"L237 "+(93-a*7));$("fmouth").setAttribute("d","M181 151Q200 "+(162-a*20+(t<state.talkUntil?Math.sin(t/90)*5:0))+" 219 151");$("fhead").setAttribute("transform","rotate("+(t<state.nodUntil?Math.sin(t/130)*4:Math.sin(t/1700)*1.2)+" 200 165)");requestAnimationFrame(displayTick);}
-let fallbackPortraitFrame=-1, fallbackPortraitReady=false;
-const portraitPreview=new Image();
-portraitPreview.onload=()=>{
-  $("fallbackPortrait").setAttribute("href",portraitPreview.src);
-  $("fbody").style.visibility="hidden";
-  fallbackPortraitReady=true;
-};
-portraitPreview.src=new URL("./customer-portraits.webp",document.baseURI).href;
+function displayTick(t){const elapsed=Math.floor((Date.now()-state.started)/1000);if(!state.finished)$("timer").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0");$("action").textContent=state.finished?"研修終了":t<state.talkUntil?"お客様が話しています":state.pending?"返答を考えています":t<state.nodUntil?"うなずいています":state.cross?"腕を組んでいます":"返答を待っています";const a=state.anger/100;const blink=(t%4400>4220&&t%4400<4350);for(const id of ["feyeL","feyeR","fpupilL","fpupilR"])$(id).style.visibility=blink?"hidden":"visible";$("fbrowL").setAttribute("d","M163 "+(93-a*7)+"L185 "+(92+a*8));$("fbrowR").setAttribute("d","M215 "+(92+a*8)+"L237 "+(93-a*7));$("fmouth").setAttribute("d","M181 151Q200 "+(162-a*20+(t<state.talkUntil?Math.sin(t/90)*5:0))+" 219 151");$("fhead").setAttribute("transform","rotate("+(t<state.nodUntil?Math.sin(t/130)*4:Math.sin(t/1700)*1.2)+" 200 165)");requestAnimationFrame(displayTick);}
 reset();requestAnimationFrame(displayTick);
 </script>
 <script type="module">
+import {SoftwareRenderer} from "./software-renderer.js";
+import {createCustomerFace} from "./customer-face.js";
 try{
 const T=await import("https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js");
-const host=document.getElementById("stage"),renderer=new T.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setClearColor(0xd9cbb9);renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;host.prepend(renderer.domElement);
+const host=document.getElementById("stage");
+let renderer;
+try{
+  renderer=new T.WebGLRenderer({antialias:true,alpha:false});
+  renderer.outputColorSpace=T.SRGBColorSpace;
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFSoftShadowMap;
+}catch{
+  renderer=new SoftwareRenderer(T);
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.setClearColor(0xd9cbb9);
+host.prepend(renderer.domElement);
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(33,1,.06,50);
 camera.position.set(1.86,1.245,1.49);
 camera.lookAt(-.025,1.33,-.06);
@@ -211,6 +216,7 @@ for(const z of [3.21,1.02,-1.17,-3.36,-5.55,-7.74,-9.93]){
 const person=new T.Group();
 const seatedOffset=-.10, headHeight=1.453;
 person.position.set(0,0,seatedOffset);
+person.userData.dynamic=true;
 person.rotation.y=.19;
 scene.add(person);
 const trousers=mat(0x333739), shoes=mat(0x292b2d), sleeveShade=mat(0x35494d);
@@ -304,29 +310,14 @@ function arm(side){
 const left=arm(-1),right=arm(1);
 left.forearm.rotation.x=right.forearm.rotation.x=-1.18;
 
-// The customer portrait uses three matched photorealistic expressions with transparent backgrounds.
-const portraitWidth=.87, portraitHeight=.92;
-const portrait=new T.Mesh(new T.PlaneGeometry(portraitWidth,portraitHeight),new T.MeshBasicMaterial({
-  transparent:true,alphaTest:.08,side:T.FrontSide
-}));
-portrait.position.set(0,1.21,-.07);
-portrait.rotation.y=Math.atan2(camera.position.x-portrait.position.x,camera.position.z-portrait.position.z);
-portrait.visible=false;
-scene.add(portrait);
-let portraitTexture;
-const atlasPath=new URL("./customer-portraits.webp",document.baseURI).href;
-new T.TextureLoader().load(atlasPath,texture=>{
-  texture.colorSpace=T.SRGBColorSpace;
-  texture.wrapS=T.ClampToEdgeWrapping;
-  texture.repeat.set(1/3,1);
-  texture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-  portraitTexture=texture;
-  portrait.material.map=texture;
-  portrait.material.needsUpdate=true;
-  portrait.visible=true;
-  person.visible=false;
-});
-
+const simpleHeadParts=head.children.slice();
+const modeledSkull=ell(head,0,.015,-.051,.116,.158,.098,skin);
+const modeledHair=ell(head,0,.061,-.060,.122,.122,.096,hair);
+const modeledEars=[-1,1].map(side=>ell(head,side*.110,-.016,-.021,.021,.039,.024,skin));
+const realisticHeadParts=[modeledSkull,modeledHair,...modeledEars];
+realisticHeadParts.forEach(part=>{part.visible=false;});
+const customerFace=createCustomerFace(T,head,new URL("./customer-portraits.webp",document.baseURI).href);
+let realisticHeadReady=false;
 
 // Recessed induction hob: four tabletop sections surround a flush black glass insert.
 const glass=new T.MeshStandardMaterial({color:0x202124,roughness:.30,metalness:.14});
@@ -417,16 +408,20 @@ terminal.add(display);
 
 box(scene,tableX,.44,tableZ,2.8,.80,.20,trim);
 function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=Math.max(31,Math.min(42,37/(w/h)));camera.updateProjectionMatrix();}
-new ResizeObserver(resize).observe(host);resize();document.getElementById("fallback").style.display="none";document.getElementById("renderStatus").textContent="3D描画";
+new ResizeObserver(resize).observe(host);resize();document.getElementById("fallback").style.display="none";document.getElementById("renderStatus").textContent=renderer.isSoftwareRenderer?"3D描画（互換モード）":"3D描画";
 let sm=state.anger/100;
 function animate(t){
   requestAnimationFrame(animate);
   sm+=(state.anger/100-sm)*.06;
   const talk=t<state.talkUntil;
   const nod=t<state.nodUntil;
-  const blink=t%4400>4200&&t%4400<4360;
+  const blinkClock=(t+165*Math.sin(t/4300))%3570;
+  const blinkAmount=Math.max(0,1-Math.abs(blinkClock-2470)/83);
+  const blink=blinkAmount>.30;
+  const gaze=.55*Math.sin(t/1260)+.30*Math.sin(t/331);
   person.position.y=Math.sin(t/1300)*.004;
-  head.rotation.y=.30+Math.sin(t/2100)*.035;
+  person.rotation.y=.19+Math.sin(t/2700)*.025;
+  head.rotation.y=.68+gaze*.13;
   head.rotation.x=(nod?Math.sin(t/145)*.105:Math.sin(t/2500)*.016)+sm*.024;
   head.rotation.z=Math.sin(t/2900)*.022;
   for(let i=0;i<eyes.length;i++){
@@ -447,12 +442,18 @@ function animate(t){
   right.forearm.rotation.x+=(-1.18-cross*.38-right.forearm.rotation.x)*.09;
   left.forearm.rotation.z+=(cross*.72-left.forearm.rotation.z)*.09;
   right.forearm.rotation.z+=(-cross*.72-right.forearm.rotation.z)*.09;
-  if(portraitTexture){
-    portraitTexture.offset.x=portraitExpression(sm,talk)/3;
-    portrait.position.y=1.21+Math.sin(t/1550)*.003+(nod?Math.sin(t/145)*.008:0);
-    portrait.rotation.z=(nod?Math.sin(t/145)*.013:0)+cross*.008;
+  const speaking=talk?.18+speech*.66+Math.sin(t/137)*.12:0;
+  const concentration=.5+.5*Math.sin(t/920);
+  const faceReady=customerFace.update(t,{
+    anger:Math.min(1,Math.max(0,sm-.2)*1.28+concentration*.10),
+    speech:speaking,blink:blinkAmount,gaze
+  });
+  if(faceReady&&!realisticHeadReady){
+    realisticHeadReady=true;
+    simpleHeadParts.forEach(part=>{part.visible=false;});
+    realisticHeadParts.forEach(part=>{part.visible=true;});
   }
-  renderer.render(scene,camera);
+  renderer.render(scene,camera,t);
 }
 requestAnimationFrame(animate);
 }catch(e){document.getElementById("renderStatus").textContent="2D代替描画";console.warn("3D unavailable",e);}
