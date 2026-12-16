@@ -42,7 +42,7 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 #waiting.leaving{opacity:0;transform:scale(.97)}
 #progress{width:0;transition:width .25s linear}
 #seconds{transition:opacity .15s;min-width:1.45em;text-align:right}
-.draw #seconds{animation:pulse .45s infinite}
+
 .production-loader{position:fixed;inset:0;z-index:15;background:#ffe0e5;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:appear .32s ease both}
 @keyframes appear{from{opacity:0}to{opacity:1}}
 .production-launch-mark{display:block;width:min(60vw,225px);height:auto;flex-shrink:0;color:#b80946}
@@ -80,22 +80,22 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 </head>
 <body>
 <header><span class="demo">DESIGN PREVIEW</span></header>
-<main id="waiting">
+<main id="waiting" hidden>
 <svg class="logo" viewBox="0 0 274 167" role="img" aria-label="NPS Viewer">
 <path class="ink" d="M 28,83 V 23 L 80,83 V 23"/>
 <path class="ink" d="M 110,83 V 23 H 135 C 153,23 163,30 163,43 C 163,56 153,63 135,63 H 110"/>
 <path class="ink" d="M 244,29 C 226,17 197,20 192,34 C 185,54 235,48 242,66 C 250,85 209,94 188,79"/>
 <g class="viewer"><path class="ink" d="M 50,113 L 63,145 L 76,113"/><path class="ink" d="M 89,125 V 145 M 89,114 h .1"/><path class="ink" d="M 102,135 H 119 C 119,122 103,121 102,134 C 100,147 112,150 120,143"/><path class="ink" d="M 132,125 L 139,145 L 147,131 L 155,145 L 163,125"/><path class="ink" d="M 175,135 H 192 C 192,122 176,121 175,134 C 173,147 185,150 193,143"/><path class="ink" d="M 207,145 V 125 M 207,135 C 210,128 215,125 223,125"/></g>
 </svg>
-<h1 id="headline">接続時間を調整しています</h1>
-<p class="lead" id="lead">アクセス集中を防ぐため、<br>接続開始時間を決定しています。</p>
+<h1 id="headline">接続までお待ちください</h1>
+<p class="lead" id="lead">アクセス集中を防ぐため、<br>接続開始時間を調整しています。</p>
 <section class="queue" aria-label="接続までの時間">
-<p class="caption" id="queue-label">待機時間を抽選中</p>
+<p class="caption" id="queue-label">接続まで</p>
 <div class="number"><strong id="seconds">—</strong><span>秒</span></div>
 <div class="track" aria-hidden="true"><div class="fill" id="progress"></div></div>
-<div class="estimate"><span>接続予定</span><strong id="eta">調整中</strong></div>
+<div class="estimate"><span>接続予定</span><strong id="eta">自動接続</strong></div>
 </section>
-<p class="status"><span class="dot" aria-hidden="true"></span><span id="status">接続時間を抽選中</span></p>
+<p class="status"><span class="dot" aria-hidden="true"></span><span id="status">待機中</span></p>
 <p class="note">待機時間が終了すると自動で接続します。<br>ページの再読み込みは必要ありません。</p>
 </main>
 <footer>デザイン確認用・22:30のアクセスを再現</footer>
@@ -104,7 +104,7 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 <div class="report-head"><span>12月16日（水）</span><div class="meals"><span>ランチ</span><span class="active">ディナー</span></div></div>
 <div class="paper-scroll"><div class="paper"><h2>日次 NPS レポート</h2><p>ディナー｜画面遷移確認用サンプル</p><div class="sample-block">NPS スコア（サンプル）</div><div class="sample-lines"></div><div class="sample-block">スコア推移（サンプル）</div><div class="sample-lines"></div></div></div>
 <div class="report-nav" aria-hidden="true"><span class="selected"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span></div>
-<button class="replay" id="replay" type="button">もう一度抽選する</button><span class="preview-label">DESIGN PREVIEW</span>
+<button class="replay" id="replay" type="button">もう一度体験する</button><span class="preview-label">DESIGN PREVIEW</span>
 </div>
 <div class="production-loader" id="splash" hidden aria-label="起動画面の再現">
 <svg class="production-launch-mark" viewBox="0 0 274 167" role="img" aria-label="NPS Viewer"><path class="ink rise" style="--delay:0s" d="M 28,83 V 23 L 80,83 V 23"/>
@@ -123,7 +123,7 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 "use strict";
 const el=id=>document.getElementById(id);
 const waiting=el("waiting"),splash=el("splash"),report=el("report"),seconds=el("seconds"),progress=el("progress"),status=el("status"),eta=el("eta");
-let generation=0,drawTimer=0,waitTimer=0,deadline=0,duration=0,phase="idle";
+let generation=0,waitTimer=0,deadline=0,duration=0,phase="idle";
 function randomWait(){const a=new Uint32Array(1);const limit=Math.floor(4294967296/26)*26;do{crypto.getRandomValues(a)}while(a[0]>=limit);return 5+a[0]%26;}
 function later(fn,ms,g){setTimeout(()=>{if(g===generation)fn()},ms)}
 function launch(g){
@@ -136,11 +136,12 @@ function launch(g){
 }
 function tick(g){if(g!==generation||phase!=="waiting")return;const left=Math.max(0,deadline-Date.now());seconds.textContent=String(Math.ceil(left/1000));progress.style.width=(100*(1-left/duration))+"%";if(left===0)launch(g);}
 function begin(){
- const g=++generation;clearInterval(drawTimer);clearInterval(waitTimer);phase="draw";
- report.hidden=true;splash.hidden=true;splash.classList.remove("nps-c1-finish");waiting.hidden=false;waiting.classList.remove("leaving");waiting.classList.add("draw");
- el("headline").textContent="接続時間を調整しています";el("lead").innerHTML="アクセス集中を防ぐため、<br>接続開始時間を決定しています。";el("queue-label").textContent="待機時間を抽選中";status.textContent="接続時間を抽選中";eta.textContent="調整中";seconds.textContent="—";progress.style.width="0%";
- drawTimer=setInterval(()=>{seconds.textContent=String(randomWait())},95);
- later(()=>{clearInterval(drawTimer);waiting.classList.remove("draw");const chosen=randomWait();duration=chosen*1000;deadline=Date.now()+duration;phase="waiting";el("headline").textContent="接続までお待ちください";el("lead").innerHTML="アクセス集中を防ぐため、<br>接続開始時間を調整しています。";el("queue-label").textContent="接続まで";status.textContent="待機中";eta.textContent="自動接続";tick(g);waitTimer=setInterval(()=>tick(g),100);},1350,g);
+ const g=++generation;clearInterval(waitTimer);
+ const chosen=randomWait();duration=chosen*1000;deadline=Date.now()+duration;phase="waiting";
+ report.hidden=true;splash.hidden=true;splash.classList.remove("nps-c1-finish");waiting.classList.remove("leaving","draw");
+ el("headline").textContent="接続までお待ちください";el("lead").innerHTML="アクセス集中を防ぐため、<br>接続開始時間を調整しています。";el("queue-label").textContent="接続まで";status.textContent="待機中";eta.textContent="自動接続";
+ seconds.textContent=String(chosen);progress.style.width="0%";waiting.hidden=false;
+ tick(g);waitTimer=setInterval(()=>tick(g),100);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick(generation)});
 window.addEventListener("pageshow",()=>tick(generation));
