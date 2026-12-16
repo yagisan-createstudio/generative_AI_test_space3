@@ -119,6 +119,15 @@ footer{text-align:center;font-size:10px;color:var(--muted);line-height:1.7}
 const el=id=>document.getElementById(id);
 const waiting=el("waiting"),splash=el("splash"),report=el("report"),seconds=el("seconds"),progress=el("progress");
 let generation=0,waitTimer=0,deadline=0,duration=0,phase="idle";
+const WAIT_KEY="nps-wait-preview-v1", WAIT_TTL=30*60*1000;
+let memoryTicket=null;
+function readTicket(now){
+ const candidates=[memoryTicket];
+ for(const name of ["localStorage","sessionStorage"]){try{candidates.push(JSON.parse(window[name].getItem(WAIT_KEY)||"null"));}catch(_){}}
+ return candidates.filter(t=>t&&Number.isSafeInteger(t.start)&&Number.isSafeInteger(t.end)&&t.end-t.start>=5000&&t.end-t.start<=30000&&t.start<=now&&now-t.start<WAIT_TTL).sort((a,b)=>b.start-a.start||b.end-a.end)[0]||null;
+}
+function writeTicket(t){memoryTicket=t;for(const name of ["localStorage","sessionStorage"]){try{window[name].setItem(WAIT_KEY,JSON.stringify(t));}catch(_){}}}
+function getTicket(now,replay){const old=replay?null:readTicket(now);if(old){writeTicket(old);return old;}const t={start:now,end:now+randomWait()*1000};writeTicket(t);return t;}
 function randomWait(){const a=new Uint32Array(1);const limit=Math.floor(4294967296/26)*26;do{crypto.getRandomValues(a)}while(a[0]>=limit);return 5+a[0]%26;}
 function later(fn,ms,g){setTimeout(()=>{if(g===generation)fn()},ms)}
 function showSeconds(value){const text=String(value);if(seconds.textContent!==text)seconds.textContent=text;seconds.dataset.digits=text.length===1?"1":"2";}
@@ -131,17 +140,18 @@ function launch(g){
  later(()=>{splash.hidden=true;phase="done";},3650,g);
 }
 function tick(g){if(g!==generation||phase!=="waiting")return;const left=Math.max(0,deadline-Date.now());showSeconds(Math.ceil(left/1000));progress.style.width=(100*(1-left/duration))+"%";if(left===0)launch(g);}
-function begin(){
+function begin(replay=false){
  const g=++generation;clearInterval(waitTimer);
- const chosen=randomWait();duration=chosen*1000;deadline=Date.now()+duration;phase="waiting";
+ const now=Date.now(),ticket=getTicket(now,replay);duration=ticket.end-ticket.start;deadline=ticket.end;phase="waiting";
  report.hidden=true;splash.hidden=true;splash.classList.remove("nps-c1-finish");waiting.classList.remove("leaving","draw");
  el("headline").textContent="まもなくご利用いただけます";el("lead").innerHTML="サービスの安定稼働のため、<br>配信直後はアクセスを制限しております。";el("queue-label").textContent="ご案内まで";
- showSeconds(chosen);progress.style.width="0%";waiting.hidden=false;
- tick(g);waitTimer=setInterval(()=>tick(g),100);
+ if(deadline<=now){waiting.hidden=true;splash.hidden=false;phase="launch";later(()=>{report.hidden=false;splash.classList.add("nps-c1-finish");},2100,g);later(()=>{splash.hidden=true;phase="done";},2750,g);return;}
+ showSeconds(Math.ceil((deadline-now)/1000));progress.style.width=(100*(1-(deadline-now)/duration))+"%";waiting.hidden=false;
+ tick(g);if(phase==="waiting")waitTimer=setInterval(()=>tick(g),100);
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick(generation)});
 window.addEventListener("pageshow",()=>tick(generation));
-el("replay").addEventListener("click",begin);begin();
+el("replay").addEventListener("click",()=>begin(true));begin();
 })();
 </script>
 </body>
