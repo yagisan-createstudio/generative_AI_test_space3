@@ -55,28 +55,29 @@ export function createCustomerFace(T, head, atlasURL) {
   function frame(target,index) {
     target.drawImage(atlas,sourceX[index],0,width,height,0,0,width,height);
   }
+  function blendRegion(index,opacity,x,y,radius){
+    if(opacity<=.02)return;
+    mouth.clearRect(0,0,width,height);
+    frame(mouth,index);
+    const mask=mouth.createRadialGradient(x,y,4,x,y,radius);
+    mask.addColorStop(0,"#000");
+    mask.addColorStop(.48,"#000d");
+    mask.addColorStop(1,"#0000");
+    mouth.globalCompositeOperation="destination-in";
+    mouth.fillStyle=mask;
+    mouth.fillRect(0,0,width,height);
+    mouth.globalCompositeOperation="source-over";
+    context.globalAlpha=opacity;
+    context.drawImage(mouthLayer,0,0);
+    context.globalAlpha=1;
+  }
   function paint(blink,anger,speech,gaze) {
     context.clearRect(0,0,width,height);
     context.globalAlpha=1;
     frame(context,0);
-    context.globalAlpha=anger*.80;
-    frame(context,2);
-    context.globalAlpha=1;
-    if(speech>.02){
-      mouth.clearRect(0,0,width,height);
-      frame(mouth,1);
-      const mask=mouth.createRadialGradient(160,279,8,160,279,70);
-      mask.addColorStop(0,"#000");
-      mask.addColorStop(.59,"#000c");
-      mask.addColorStop(1,"#0000");
-      mouth.globalCompositeOperation="destination-in";
-      mouth.fillStyle=mask;
-      mouth.fillRect(0,0,width,height);
-      mouth.globalCompositeOperation="source-over";
-      context.globalAlpha=speech;
-      context.drawImage(mouthLayer,0,0);
-      context.globalAlpha=1;
-    }
+    blendRegion(2,anger*.76,161,160,78);
+    blendRegion(2,anger*.72,160,281,68);
+    blendRegion(1,speech,160,280,62);
     if(blink>.035){
       for(const [x,y] of [[114,190],[211,184]]){
         context.save();
@@ -125,4 +126,53 @@ export function createCustomerFace(T, head, atlasURL) {
       return true;
     }
   };
+}
+
+// The shirt follows a second curved surface so it turns with the shoulders.
+export function createCustomerClothing(T,person,atlasURL) {
+  const rings=[
+    // Height, half width, forward depth, source row and horizontal extent.
+    [.655,.223,.145,723,342],[.75,.225,.152,674,335],
+    [.85,.226,.160,622,320],[.96,.229,.162,565,309],
+    [1.05,.255,.151,512,295],[1.11,.268,.134,465,273],
+    [1.151,.250,.121,429,249],[1.185,.208,.104,408,210],
+    [1.212,.155,.094,388,145],[1.235,.092,.081,358,78]
+  ];
+  const vertices=[],uv=[],indices=[],columns=25;
+  for(const [y,width,depth,sourceY,sourceWidth] of rings){
+    for(let i=0;i<columns;i++){
+      const theta=(i/(columns-1)-.5)*Math.PI;
+      const side=Math.sin(theta);
+      vertices.push(width*side,y,.018+depth*Math.cos(theta));
+      uv.push((346+sourceWidth*side)/724,1-sourceY/724);
+    }
+  }
+  for(let row=0;row<rings.length-1;row++){
+    for(let i=0;i<columns-1;i++){
+      const a=row*columns+i,b=a+1,c=a+columns;
+      indices.push(a,b,c,b,c+1,c);
+    }
+  }
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute("position",new T.Float32BufferAttribute(vertices,3));
+  geometry.setAttribute("uv",new T.Float32BufferAttribute(uv,2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const shirt=new T.Mesh(geometry,new T.MeshBasicMaterial({transparent:true,alphaTest:.46}));
+  shirt.castShadow=true;
+  shirt.visible=false;
+  person.add(shirt);
+  const image=new Image();
+  image.onload=()=>{
+    const canvas=document.createElement("canvas");
+    canvas.width=canvas.height=724;
+    canvas.getContext("2d",{willReadFrequently:true}).drawImage(image,0,0,724,724,0,0,724,724);
+    const map=new T.CanvasTexture(canvas);
+    map.colorSpace=T.SRGBColorSpace;
+    shirt.material.map=map;
+    shirt.material.needsUpdate=true;
+    shirt.visible=true;
+  };
+  image.src=atlasURL;
+  return shirt;
 }

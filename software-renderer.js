@@ -19,7 +19,7 @@ export class SoftwareRenderer {
   }
 
   setSize(width,height) {
-    const scale=Math.min(1,490/Math.max(width,height));
+    const scale=Math.min(1,610/Math.max(width,height));
     this.width=this.domElement.width=Math.max(1,Math.round(width*scale));
     this.height=this.domElement.height=Math.max(1,Math.round(height*scale));
     this.frame=this.context.createImageData(this.width,this.height);
